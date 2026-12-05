@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="description" content="既存システムの設計レビュー、限界と壊れ方を測る負荷試験、SES（準委任）による開発チーム参画。">
+  <meta name="description" content="既存システムの設計レビュー、限界と復旧手順を確かめる負荷試験、開発チームへ直接入るSES（準委任）支援。">
   <meta name="theme-color" content="#0c2b21">
   <title>設計レビュー・負荷試験・SES | 株式会社ALTAGO</title>
   <link rel="canonical" href="https://www.altago.jp/support.html">
   <meta property="og:title" content="設計レビュー・負荷試験・SES | 株式会社ALTAGO">
-  <meta property="og:description" content="既存システムの設計レビュー、限界と壊れ方を測る負荷試験、SES（準委任）による開発チーム参画。">
+  <meta property="og:description" content="既存システムの設計レビュー、限界と復旧手順を確かめる負荷試験、開発チームへ直接入るSES（準委任）支援。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.altago.jp/support.html">
   <meta property="og:site_name" content="株式会社ALTAGO">
@@ -44,27 +44,27 @@
   <div class="page-intro">
     <p class="service-label" lang="en">Review, Load Test &amp; SES</p>
     <h1>設計レビュー・<br>負荷試験・SES</h1>
-    <p>受託開発だけでなく、既存システムの設計レビューや負荷試験のみのスポット支援、SES（準委任）としてお客様の開発チームへ参画する形にも対応します。レガシー基盤の移行検証、本番ハードニング、AI・エッジ開発の技術伴走まで、現場のエンジニアと並走して課題を解決します。</p>
+    <p>受託開発だけでなく、既存システムの設計レビューや負荷試験のみのスポット支援、SES（準委任）としてお客様の開発チームへ参画する形にも対応します。古いシステムの移行検証、本番前の安定化対策、AI・エッジ開発の技術伴走まで、現場のエンジニアと並走して課題を解決します。</p>
     <a class="button button-dark" href="contact.html">この分野について相談する</a>
   </div>
   <figure class="flow">
   <h2>構成例</h2>
-  <ol><li><strong>現状把握</strong><span>構成・コード・メトリクス・運用制約を直接確認</span></li>
-<li><strong>課題特定</strong><span>ボトルネック・単一障害点・移行リスクを整理</span></li>
-<li><strong>検証・参画</strong><span>負荷試験・パリティ検証やチーム参画で実装推進</span></li>
-<li><strong>運用定着</strong><span>Runbook・監視・評価基盤を整え継続運用へ引き継ぐ</span></li></ol>
-  <figcaption>スポットの設計レビュー・負荷試験から開始し、必要に応じて実装や本番運用・SES参画へ広げる段階的な関わり方にも対応します。</figcaption>
+  <ol><li><strong>現状把握</strong><span>構成・コード・稼働データ・運用制約を直接確認</span></li>
+<li><strong>課題特定</strong><span>処理の詰まり・障害リスク・移行課題を整理</span></li>
+<li><strong>検証・参画</strong><span>負荷試験・移行検証やチーム参画で実装を推進</span></li>
+<li><strong>運用定着</strong><span>手順書・監視・評価の仕組みを整えて引き継ぐ</span></li></ol>
+  <figcaption>スポットの設計レビューや負荷試験から始め、必要に応じて実装や本番運用・SES参画へ広げる段階的な関わり方にも対応します。</figcaption>
 </figure>
 </div>
 
 <div class="shell detail-grid">
   <section class="scenarios">
     <h2>よくあるご相談</h2>
-    <ul><li>本番リリースや大型イベントの前に、既存システムの設計レビューや想定ピークを超える負荷試験だけを依頼したい</li><li>SES（準委任）としてバックエンド・インフラ・AI領域に強いエンジニアに開発チームへ参画してほしい</li><li>老朽化システムのリプレイス計画や、新旧APIのシャドウ比較・段階移行の進め方を技術面からレビューしてほしい</li><li>AI導入やエッジ画像認識のPoCが伸び悩んでおり、方式比較・定量評価・アーキテクチャ設計から立て直したい</li></ul>
+    <ul><li>本番リリースや大型イベントの前に、既存システムの設計レビューや想定ピークを超える負荷試験だけを依頼したい</li><li>SES（準委任）としてバックエンド・インフラ・AI領域に強いエンジニアに開発チームへ参画してほしい</li><li>古いシステムの置き換え計画や、新旧の動作比較・段階移行の進め方を技術面からレビューしてほしい</li><li>AI導入やカメラ画像認識の試作が伸び悩んでおり、方式比較・精度評価・設計から立て直したい</li></ul>
   </section>
   <section class="approach">
     <h2>技術設計の考え方</h2>
-    <div><div><h3>アーキテクチャ設計レビューとボトルネック特定</h3><p>構成図やソースコード、実トラフィック・クエリ計画をもとに、単一障害点、ロック競合、認証・ネットワーク境界、クラウド費用の無駄を洗い出します。一般論ではなく、現行制約の中で実行可能な改善優先度と具体策を提示します。</p></div><div><h3>限界点と復旧手順まで踏み込む負荷試験・本番ハードニング</h3><p>本番と同等の経路で想定ピークの数倍の負荷を流し、スループット上限、テールレイテンシ、キュー滞留、壊れ方を実測します。試験結果をもとに設定チューニングと障害時Runbookを整備し、本番当日の体制づくりまで支援します。</p></div><div><h3>SES（準委任）による開発チームへの直接参画</h3><p>助言だけにとどまらず、お客様の開発チームの一員として実装、コードレビュー、IaC・CI整備、障害調査まで手を動かして推進します。Rust・Scala・Python等のバックエンド、GCP、映像・AI領域が中心です。</p></div><div><h3>PoCの方式比較から定量評価基盤の立ち上げまで</h3><p>AIコンテキスト基盤やエッジ画像認識など不確実性の高い領域では、固定評価セットを先に整備し、複数方式の精度・速度・運用コストを実測データで比較します。本番化に向けた技術判断を支えます。</p></div></div>
+    <div><div><h3>構成とコードを踏まえた設計レビューと原因特定</h3><p>構成図やソースコード、実際のアクセス状況やデータベースの動きを確認し、障害が起きやすい箇所、処理の詰まり、セキュリティ境界、クラウド費用の無駄を洗い出します。一般論ではなく、今の制約の中で実行できる優先順位と具体策を提示します。</p></div><div><h3>限界点と復旧手順まで確かめる負荷試験・本番前の安定化</h3><p>本番と同じ経路で想定ピークの数倍の負荷を流し、処理の上限、応答の遅れ、壊れ方を実測します。結果をもとに設定の調整と障害時の手順書（Runbook）を整備し、本番当日の体制づくりまで支援します。</p></div><div><h3>SES（準委任）による開発チームへの直接参画</h3><p>アドバイスだけにとどまらず、お客様の開発チームの一員として実装、コードレビュー、インフラ整備、障害調査まで手を動かして推進します。Rust・Scala・Pythonなどのバックエンド、GCP、映像・AI領域が中心です。</p></div><div><h3>方式比較から評価基準づくりまでの技術伴走</h3><p>AIの業務組み込みやカメラ画像認識など試しながら進める領域では、精度や速度を測る評価データを先に用意し、複数の方式を実測で比較します。本番化すべきかどうかの判断と設計を支えます。</p></div></div>
   </section>
 </div>
 <section class="shell section related">
@@ -75,13 +75,13 @@
   <div class="service-grid"><a class="service-card" href="distributed.html">
   <p class="service-label" lang="en">Distributed Systems</p>
   <h3>大規模負荷分散システム</h3>
-  <p>数十秒で跳ね上がるバースト負荷や継続的な高負荷に耐える設計、実測ベースの負荷試験、本番ハードニングと当日運用。</p>
+  <p>数十秒でアクセスが急増する状況や高い負荷が続くシステムに備えた設計、実測ベースの負荷試験、本番運用。</p>
   <span class="card-arrow" aria-hidden="true">↗</span>
 </a>
 <a class="service-card" href="development.html">
   <p class="service-label" lang="en">Software Development</p>
   <h3>ソフトウェア受託開発</h3>
-  <p>バックエンド・フロントエンド開発、VPN・mTLSによるセキュアな連携、シャドウ比較を用いた旧基盤刷新、大規模データ集計。</p>
+  <p>バックエンド・フロントエンド開発、VPNや認証による安全なシステム連携、古い基盤の置き換え、大規模データ集計。</p>
   <span class="card-arrow" aria-hidden="true">↗</span>
 </a></div>
 </section>

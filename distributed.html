@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="description" content="数十秒で跳ね上がるバースト負荷や継続的な高負荷に耐える設計、実測ベースの負荷試験、本番ハードニングと当日運用。">
+  <meta name="description" content="数十秒でアクセスが急増する状況や高い負荷が続くシステムに備えた設計、実測ベースの負荷試験、本番運用。">
   <meta name="theme-color" content="#0c2b21">
   <title>大規模負荷分散システム | 株式会社ALTAGO</title>
   <link rel="canonical" href="https://www.altago.jp/distributed.html">
   <meta property="og:title" content="大規模負荷分散システム | 株式会社ALTAGO">
-  <meta property="og:description" content="数十秒で跳ね上がるバースト負荷や継続的な高負荷に耐える設計、実測ベースの負荷試験、本番ハードニングと当日運用。">
+  <meta property="og:description" content="数十秒でアクセスが急増する状況や高い負荷が続くシステムに備えた設計、実測ベースの負荷試験、本番運用。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.altago.jp/distributed.html">
   <meta property="og:site_name" content="株式会社ALTAGO">
@@ -44,27 +44,27 @@
   <div class="page-intro">
     <p class="service-label" lang="en">Distributed Systems</p>
     <h1>大規模負荷分散<br>システム</h1>
-    <p>チケット販売の開始、応募締切、テレビ番組の視聴者参加など、数十秒のうちに秒間数万〜数十万リクエストへ跳ね上がるバースト負荷や、高負荷が続くシステムを設計・実装します。CDNエッジ・非同期キュー・Rust集計基盤・参照APIを役割ごとに分離し、想定を超える負荷試験で限界と復旧手順を実測した上で本番を迎えます。</p>
+    <p>チケット販売の開始、応募締切、テレビ番組の視聴者参加など、数十秒のうちに秒間数万〜数十万件へ跳ね上がるアクセス集中や、高い負荷が続くシステムを設計・実装します。受付・保存・集計・結果配信の役割を分け、想定を超える負荷試験で限界と復旧手順を確かめた上で本番を迎えます。</p>
     <a class="button button-dark" href="contact.html">この分野について相談する</a>
   </div>
   <figure class="flow">
   <h2>構成例</h2>
-  <ol><li><strong>エッジ・受信</strong><span>CDNエッジでJWT検証・レート制御・締切判定</span></li>
-<li><strong>キュー・WAL</strong><span>受理イベントをPub/Sub等のキューとログへ即時保全</span></li>
-<li><strong>冪等・加算集計</strong><span>重複排除とリプレイ可能な構成で高スループット集計</span></li>
-<li><strong>参照API配信</strong><span>書き込み経路と分離したインメモリ・キャッシュで即時応答</span></li></ol>
-  <figcaption>受信と集計を非同期に分離する構成では、受理時点と確定時点の仕様を先に揃え、締切制御と障害時リプレイ手順を本番前に通します。</figcaption>
+  <ol><li><strong>エッジ受付</strong><span>CDNエッジで認証・アクセス制御・締切を判定</span></li>
+<li><strong>キュー・保存</strong><span>受理イベントをPub/Sub等のキューとログへ即時保存</span></li>
+<li><strong>高速集計</strong><span>二重計上を防ぎ障害時も再計算できる構成で集計</span></li>
+<li><strong>結果配信</strong><span>受付と分けたインメモリ・キャッシュで即時に応答</span></li></ol>
+  <figcaption>受付と集計を分ける構成では、いつ受け付けた分までを有効とするかという締切ルールと、障害時の再処理手順を本番前に通しておきます。</figcaption>
 </figure>
 </div>
 
 <div class="shell detail-grid">
   <section class="scenarios">
     <h2>よくあるご相談</h2>
-    <ul><li>受付開始直後に数十秒でピークへ達するバースト負荷を、サーバー増設頼みではない設計で受け切りたい</li><li>投票・ポイント配分・応募イベントを二重計上や欠損なく処理し、締切直後に正確な結果を確定・配信したい</li><li>既存APIのレイテンシ悪化やDBロック競合・接続枯渇の原因を特定し、高負荷に耐える構造へ刷新したい</li><li>本番前に想定ピークの数倍の負荷試験を実施し、性能限界・壊れ方・復旧手順（Runbook）まで確認したい</li></ul>
+    <ul><li>受付開始直後に数十秒でピークへ達するアクセス集中を、サーバーを増やすだけではない設計で受け切りたい</li><li>投票・ポイント配分・応募などの大量イベントを二重計上や欠損なく処理し、締切直後に正確な結果を公開したい</li><li>既存APIの応答悪化やデータベースの負荷集中の原因を特定し、高負荷に耐える構造へ見直したい</li><li>本番前に想定ピークの数倍の負荷試験を行い、性能の限界・壊れ方・復旧手順を確認したい</li></ul>
   </section>
   <section class="approach">
     <h2>技術設計の考え方</h2>
-    <div><div><h3>事前に積むもの、捨ててよいもの、絶対に落とせないものを切り分ける</h3><p>数十秒で最大に達するバースト負荷はオートスケールが間に合いません。CDNエッジへ事前に逃がす配信、高負荷時に縮退させる処理、絶対に欠損させない書き込みイベントを最初に切り分け、受信・集計・参照の経路を完全に分離します。</p></div><div><h3>エッジ認証・先行書き込みログ・冪等なRust集計基盤</h3><p>CDNエッジでJWT検証・レート制御・締切判定を行い、受理イベントはPub/Sub等のキューと先行書き込みログへ即時保全します。集計側はRust等による高スループットな加算・冪等処理とインメモリ保持で組み、ノード障害が起きてもログ再生で同一結果へ復元できる構成にします。</p></div><div><h3>限界点と「壊れ方」を実測する負荷試験と本番ハードニング</h3><p>本番と同等の経路に想定ピークの数倍のトラフィックを流し、テールレイテンシ、バックプレッシャー、キュー滞留、締切から集計確定までの時間を実測します。どこが先に限界に達するか、障害発生後にどの手順で追いつくかをRunbookに落とし込みます。</p></div><div><h3>平常時のランニングコストを抑える大規模クラウド構成</h3><p>Google Cloud上ではPub/Sub・Cloud Run・BigQueryなどを組み合わせ、常時過剰なサーバーを持たずにピーク時だけスケールさせる構成も設計します。大規模イベント対応と平常時の運用費最適化を両立します。</p></div></div>
+    <div><div><h3>事前に配るもの、後回しにできるもの、絶対に落とせないものを分ける</h3><p>数十秒で最大に達するアクセス集中は、サーバーの自動増設（オートスケール）だけでは間に合いません。CDNへ事前に配っておく情報、高負荷時に一時的に制限してよい機能、絶対に欠損させない書き込みを最初に切り分け、受付・集計・参照の経路を分離します。</p></div><div><h3>エッジでの受付制御と、止まってもやり直せる集計設計</h3><p>CDNのエッジで認証や締切判定を行い、受け付けたイベントはPub/Subなどのキューとログへ即座に保存します。集計側はRustなどの高速な処理で二重計上を防ぎつつ加算する構成にし、途中でサーバーが止まっても保存ログから同じ結果を再現できるようにします。</p></div><div><h3>限界点と「壊れ方」を実測する負荷試験と本番準備</h3><p>本番と同じ経路に想定ピークの数倍のアクセスを流し、応答時間の悪化、処理待ちの増え方、締切から集計確定までの時間を実測します。どこが先に限界に達するか、障害時にどの手順で追いつくかを手順書（Runbook）にまとめて本番に備えます。</p></div><div><h3>平常時のランニングコストを抑える大規模クラウド構成</h3><p>Google Cloud上ではPub/Sub・Cloud Run・BigQueryなどを組み合わせ、常時過剰なサーバーを抱えずにピーク時だけ処理能力を引き上げる構成も設計します。大規模イベントへの強さと平常時のコスト最適化を両立します。</p></div></div>
   </section>
 </div>
 <section class="shell section related">
@@ -75,13 +75,13 @@
   <div class="service-grid"><a class="service-card" href="gcp.html">
   <p class="service-label" lang="en">Google Cloud Operations</p>
   <h3>GCP運用</h3>
-  <p>Pub/Sub・Cloud Run・BigQueryで大規模システムを安価に構築。テレビの視聴者参加型システム等の知見も運用に還元。</p>
+  <p>Pub/Sub・Cloud Run・BigQueryで大規模システムを低コストに構築・運用。テレビの視聴者参加型番組などの知見も還元。</p>
   <span class="card-arrow" aria-hidden="true">↗</span>
 </a>
 <a class="service-card" href="support.html">
   <p class="service-label" lang="en">Review, Load Test &amp; SES</p>
   <h3>設計レビュー・負荷試験・SES</h3>
-  <p>既存システムの設計レビュー、限界と壊れ方を測る負荷試験、SES（準委任）による開発チーム参画。</p>
+  <p>既存システムの設計レビュー、限界と復旧手順を確かめる負荷試験、開発チームへ直接入るSES（準委任）支援。</p>
   <span class="card-arrow" aria-hidden="true">↗</span>
 </a></div>
 </section>

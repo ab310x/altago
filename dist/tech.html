@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="description" content="ALTAGOが本番システムで扱う技術スタック、品質・セキュリティを支える検証プラクティス、ご契約形態と開発の進め方をまとめています。">
+  <meta name="description" content="ALTAGOが本番システムで扱っている技術スタック、品質とセキュリティを守る検証の仕組み、ご契約形態と開発の進め方をまとめています。">
   <meta name="theme-color" content="#0c2b21">
   <title>技術・開発体制 | 株式会社ALTAGO</title>
   <link rel="canonical" href="https://www.altago.jp/tech.html">
   <meta property="og:title" content="技術・開発体制 | 株式会社ALTAGO">
-  <meta property="og:description" content="ALTAGOが本番システムで扱う技術スタック、品質・セキュリティを支える検証プラクティス、ご契約形態と開発の進め方をまとめています。">
+  <meta property="og:description" content="ALTAGOが本番システムで扱っている技術スタック、品質とセキュリティを守る検証の仕組み、ご契約形態と開発の進め方をまとめています。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.altago.jp/tech.html">
   <meta property="og:site_name" content="株式会社ALTAGO">
@@ -43,43 +43,43 @@
 <div class="shell service-hero">
   <div class="page-intro">
     <h1>技術・開発体制</h1>
-    <p>ALTAGOが本番システムで扱う技術スタック、品質・セキュリティを支える検証プラクティス、ご契約形態と開発の進め方をまとめています。</p>
-    <a class="button button-dark" href="support.html">技術支援・レビュー・SESを見る</a>
+    <p>ALTAGOが本番システムで扱っている技術スタック、品質とセキュリティを守る検証の仕組み、ご契約形態と開発の進め方をまとめています。</p>
+    <a class="button button-dark" href="support.html">設計レビュー・負荷試験・SESを見る</a>
   </div>
   <figure class="flow">
   <h2>開発・支援の進め方</h2>
-  <ol><li><strong>調査・整理</strong><span>既存環境・負荷特性・運用制約・守るべきデータを把握</span></li>
-<li><strong>設計・検証</strong><span>境界設計・方式比較・実機や試作で技術リスクを解消</span></li>
-<li><strong>実装・試験</strong><span>実装と並行しシャドウ比較・負荷試験・定量評価を実施</span></li>
-<li><strong>運用・更新</strong><span>Runbook整備と当日運用、AI・負荷変化に合わせ継続更新</span></li></ol>
-  <figcaption>要件やフェーズに応じ、受託開発・SES（準委任）・スポットの設計レビューや負荷試験から最適な関わり方を選びます。</figcaption>
+  <ol><li><strong>調査・整理</strong><span>既存環境・負荷の傾向・運用条件・守るべきデータを把握</span></li>
+<li><strong>設計・検証</strong><span>方式の比較や実機・試作での検証でリスクを先に解消</span></li>
+<li><strong>実装・試験</strong><span>実装と並行して新旧比較・負荷試験・精度評価を実施</span></li>
+<li><strong>運用・更新</strong><span>手順書の整備と当日運用、AIや負荷の変化に合わせ更新</span></li></ol>
+  <figcaption>ご状況やフェーズに応じ、受託開発・SES（準委任）・スポットの設計レビューや負荷試験から最適な関わり方を選びます。</figcaption>
 </figure>
 </div>
 <section class="shell section" aria-labelledby="tech-stack">
   <div class="section-heading">
     <h2 id="tech-stack">対応技術スタック</h2>
-    <p>案件の要件・運用制約・コスト条件に合わせて選定し、本番環境で実運用している技術領域です。</p>
+    <p>案件の要件・運用条件・コストに合わせて選定し、本番環境で実運用している技術領域です。</p>
   </div>
   <div class="stack-grid">
     <article class="stack-card">
   <h3>バックエンド・フロントエンド</h3>
   <p class="stack-tags">Rust / Scala / Java / Python / TypeScript / C・C++ / React / Next.js / iOS・Android</p>
-  <p>高スループットな集計基盤やAPI、旧世代JVM基盤からのRustリプレイス、Web管理画面・スマートフォンアプリ開発まで一貫対応します。</p>
+  <p>高負荷に強い集計基盤やAPI開発、古いJVM基盤からのRust置き換え、Web管理画面・スマートフォンアプリ開発まで一貫対応します。</p>
 </article>
 <article class="stack-card">
   <h3>クラウド・分散・データ基盤</h3>
   <p class="stack-tags">Google Cloud（Pub/Sub / Cloud Run / BigQuery）/ Fastly / Terraform / PostgreSQL（Patroni・HAProxy・keepalived）/ Redis / NATS / etcd / Elasticsearch</p>
-  <p>バースト耐性と平常時コスト最適化を両立するクラウド構成や、Active/Standby冗長化を備えたオンプレミス・ハイブリッド基盤をコード管理で構築します。</p>
+  <p>急なアクセス集中への強さと平常時のコスト最適化を両立するクラウド構成や、障害時に自動切り替えできるオンプレミス・ハイブリッド基盤をコード管理で構築します。</p>
 </article>
 <article class="stack-card">
   <h3>AI・コンテキスト・エッジ画像認識</h3>
   <p class="stack-tags">LLM・AIエージェント / LLM-Wiki・ナレッジグラフ / MCP / PyTorch / ONNX・INT8量子化 / YOLOX・CRNN・軽量CNN / NVIDIA DeepStream / AXIS ACAP（ARTPEC・DLPU）</p>
-  <p>業務コンテキストの収集・構造化からエージェント連携、SoC搭載カメラや小型サーバー向け軽量モデルの学習・量子化まで実運用ベースで手がけます。</p>
+  <p>社内コンテキストの収集・構造化から業務ツール連携、SoC搭載カメラや小型サーバーで動く軽量モデルの学習・軽量化まで実運用ベースで手がけます。</p>
 </article>
 <article class="stack-card">
   <h3>映像・ネットワーク・セキュリティ</h3>
   <p class="stack-tags">MediaMTX（RTSP・RTMP・WebRTC WHEP・LL-HLS）/ VPN・閉域網 / mTLS・PKI・CRL / JWT・JWKS / OIDC / BGP・GSLB DNS / nftables / Prometheus・Grafana・DCGM</p>
-  <p>多台数カメラの低遅延配信と冗長録画、クライアント証明書によるmTLSや鍵ローテーション、GPUを含むフル観測性まで本番品質で設計します。</p>
+  <p>多台数カメラの低遅延配信と二重化録画、クライアント証明書による相互認証（mTLS）や鍵の定期入れ替え、GPUを含む監視体制まで本番品質で設計します。</p>
 </article>
   </div>
 </section>
@@ -94,19 +94,19 @@
     </div>
   </section>
   <section class="approach">
-    <h2>品質・セキュリティを支える実践</h2>
+    <h2>品質とセキュリティを守る取り組み</h2>
     <div>
-      <div><h3>シャドウ比較による移行パリティ検証</h3><p>旧システムからの置き換えでは、新旧APIへ並行トラフィックを流してレスポンス差分を機械的に検証し、仕様の取りこぼしを防ぎます。</p></div>
-      <div><h3>実測ベースの負荷試験とRunbook整備</h3><p>想定ピークの数倍の負荷で限界点と壊れ方を計測し、締切制御・縮退・復旧手順をRunbookとして本番前に通します。</p></div>
-      <div><h3>VPN・mTLS・鍵ローテーションを前提とした設計</h3><p>閉域網接続、クライアント証明書によるmTLSとCRL失効管理、JWT/JWKSやWebhook署名鍵の無停止ローテーション、最小権限IAMを標準的に組み込みます。</p></div>
-      <div><h3>固定評価セットによるAI・モデル精度の継続検証</h3><p>生成AIのコンテキスト基盤でもエッジ画像認識モデルでも、固定テストセットで定量評価を回し、モデル進歩や現場データ追加に合わせて安全に更新します。</p></div>
+      <div><h3>新旧システムの自動比較による安全な置き換え</h3><p>古いシステムからの移行では、新旧のAPIへ同じリクエストを流して結果の差分を自動で検証し、仕様の取りこぼしを防ぎます。</p></div>
+      <div><h3>実測ベースの負荷試験と手順書（Runbook）整備</h3><p>想定ピークの数倍の負荷で限界と壊れ方を計測し、締切制御・機能制限・復旧手順を本番前に通しておきます。</p></div>
+      <div><h3>VPN・証明書認証・鍵更新まで含めたセキュリティ設計</h3><p>閉域網接続、クライアント証明書による相互認証（mTLS）と失効管理、認証鍵の無停止入れ替え、最小限のアクセス権限を標準的に組み込みます。</p></div>
+      <div><h3>共通の評価データによるAI・モデル精度の継続検証</h3><p>生成AIの業務基盤でもカメラ画像認識モデルでも、共通のテストデータで精度を測りながら、新しいAIや現場データの追加に合わせて安全に更新します。</p></div>
     </div>
   </section>
 </div>
 <section class="shell section">
   <div class="contact-band">
     <div><h2>技術的なご相談</h2>
-    <p>新規のアーキテクチャ設計、既存基盤の刷新・パリティ検証、AIのコンテキスト設計、負荷試験や本番運用まで。課題整理の段階からエンジニアが直接対応します。</p></div>
+    <p>新規システムの設計から、古いシステムの置き換え、AIの業務導入、負荷試験や本番運用まで。課題整理の段階からエンジニアが直接対応します。</p></div>
     <a class="button button-bright" href="contact.html">お問い合わせ</a>
   </div>
 </section>

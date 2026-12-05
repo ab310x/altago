@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="description" content="バックエンド・フロントエンド開発、VPN・mTLSによるセキュアな連携、シャドウ比較を用いた旧基盤刷新、大規模データ集計。">
+  <meta name="description" content="バックエンド・フロントエンド開発、VPNや認証による安全なシステム連携、古い基盤の置き換え、大規模データ集計。">
   <meta name="theme-color" content="#0c2b21">
   <title>ソフトウェア受託開発 | 株式会社ALTAGO</title>
   <link rel="canonical" href="https://www.altago.jp/development.html">
   <meta property="og:title" content="ソフトウェア受託開発 | 株式会社ALTAGO">
-  <meta property="og:description" content="バックエンド・フロントエンド開発、VPN・mTLSによるセキュアな連携、シャドウ比較を用いた旧基盤刷新、大規模データ集計。">
+  <meta property="og:description" content="バックエンド・フロントエンド開発、VPNや認証による安全なシステム連携、古い基盤の置き換え、大規模データ集計。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.altago.jp/development.html">
   <meta property="og:site_name" content="株式会社ALTAGO">
@@ -44,27 +44,27 @@
   <div class="page-intro">
     <p class="service-label" lang="en">Software Development</p>
     <h1>ソフトウェア<wbr>受託開発</h1>
-    <p>Rust・TypeScript・Python・Scala等を用いたバックエンド／フロントエンド開発を中心に、VPNや認証基盤による既存システム間のセキュアな連携、老朽化システムの段階的リプレイス、Pub/SubとBigQueryを使った大規模データ集計基盤まで設計・実装します。本番で止まらず、移行と運用まで破綻しない構造をエンジニア自身が一貫して作ります。</p>
+    <p>Rust・TypeScript・Python・Scalaなどを使ったバックエンド・フロントエンド開発を中心に、VPNや認証基盤による既存システムとの安全な連携、古くなったシステムの段階的な置き換え、Pub/SubとBigQueryを使った大規模データ集計基盤まで設計・実装します。本番で止まりにくく、移行や稼働後の運用まで無理なく続けられる仕組みを一貫して作ります。</p>
     <a class="button button-dark" href="contact.html">この分野について相談する</a>
   </div>
   <figure class="flow">
   <h2>構成例</h2>
-  <ol><li><strong>VPN・認証境界</strong><span>閉域網・mTLS・JWT/OIDCで安全な接続を制御</span></li>
-<li><strong>フロント・API</strong><span>高信頼なバックエンドAPIとWeb・管理UI</span></li>
-<li><strong>互換検証・移行</strong><span>シャドウ比較で新旧パリティを検証し段階刷新</span></li>
-<li><strong>収集・集計基盤</strong><span>Pub/SubとBigQueryで大規模イベントを蓄積・分析</span></li></ol>
-  <figcaption>既存基盤の刷新や外部連携では、レスポンス互換の自動検証と非同期境界の設計により、稼働中サービスへの影響と切り替えリスクを最小化します。</figcaption>
+  <ol><li><strong>VPN・認証</strong><span>閉域網と認証・認可で安全な接続を制御</span></li>
+<li><strong>フロント・API</strong><span>高信頼なバックエンドAPIとWeb・管理画面</span></li>
+<li><strong>比較検証・移行</strong><span>新旧の結果を自動比較し安全に段階移行</span></li>
+<li><strong>収集・集計</strong><span>Pub/SubとBigQueryで大量データを蓄積・集計</span></li></ol>
+  <figcaption>既存システムの置き換えや外部連携では、新旧の動作比較と処理の分離により、稼働中のサービスへの影響を最小限に抑えます。</figcaption>
 </figure>
 </div>
 
 <div class="shell detail-grid">
   <section class="scenarios">
     <h2>よくあるご相談</h2>
-    <ul><li>既存サービスや社内基盤のデータを、VPN・閉域網やmTLS・OIDC等の認証を介して外部システム・アプリとセキュアに連携したい</li><li>バックエンドAPIからWeb・管理画面のフロントエンドまで、性能と保守性を見据えて一貫開発してほしい</li><li>長年稼働して改修困難になった旧世代システムを、仕様互換を検証しながらRust等のモダン基盤へ安全に置き換えたい</li><li>複数システムから発生する大量のイベント・ログを、Pub/SubとBigQueryで欠損なく収集・集計する基盤を作りたい</li></ul>
+    <ul><li>既存サービスや社内システムのデータを、VPNや認証の仕組みを使って外部システム・アプリと安全につなぎたい</li><li>バックエンドAPIからWeb・管理画面まで、性能と保守のしやすさを見据えて一貫開発してほしい</li><li>長年稼働して改修が難しくなった古いシステムを、動作の違いを検証しながらRustなどの新しい基盤へ安全に置き換えたい</li><li>複数システムから届く大量のログやイベントを、Pub/SubとBigQueryで欠損なく集めて集計できる基盤を作りたい</li></ul>
   </section>
   <section class="approach">
     <h2>技術設計の考え方</h2>
-    <div><div><h3>VPN・閉域網と認証基盤によるセキュアなシステム連携</h3><p>既存サービスや社内基幹データを外部システム・スマートフォンアプリから安全に扱うため、VPN・閉域接続に加え、mTLS、JWT（JWKSローテーション対応）、OIDC・Cognito等の外部認証連携を設計します。通信境界、最小権限の認可、鍵更新や失効手順、監査ログまで運用可能な形で組み込みます。</p></div><div><h3>シャドウ比較によるパリティ検証と安全なレガシー刷新</h3><p>古くなったシステムの置き換えでは、推測に頼った一括刷新を避けます。既存APIと新実装へ並行リクエストを流して差分を自動検出するシャドウ比較（Shadow Comparator）や設定変換ツールを整備し、レスポンス互換性を機械的に確認した上で、切り戻し手順（Runbook）付きの段階的カットオーバーを行います。</p></div><div><h3>バックエンドとフロントエンドの堅牢な境界設計</h3><p>API仕様とデータモデルを起点に、高スループットなバックエンドと扱いやすいフロントエンドを一貫設計します。接続プール・ロック競合・キャッシュ失効といった性能上のボトルネックを設計段階で潰し、上流障害時のフォールバックや観測性まで組み込みます。</p></div><div><h3>Pub/SubとBigQueryによる大規模データ収集・集計基盤</h3><p>高頻度で発生するアクセスログや業務イベントをPub/Subで非同期に受け止め、BigQueryへ蓄積・集計します。重複配信や遅延到着を前提とした冪等パイプラインとパーティショニング設計により、データ量が増えても集計コストと処理時間を安定させます。</p></div></div>
+    <div><div><h3>VPNや認証を組み合わせた安全なシステム連携</h3><p>既存サービスや社内データを外部システム・スマートフォンアプリから扱う際、VPNや閉域網に加え、クライアント証明書（mTLS）やJWT・OIDCなどの認証基盤を組み合わせて安全につなぎます。必要な範囲に絞ったアクセス権限、鍵や証明書の更新手順、操作履歴の記録まで運用を見据えて設計します。</p></div><div><h3>新旧の動作を自動比較しながら進める安全な置き換え</h3><p>古くなったシステムの刷新では、リスクの大きい一括切り替えを避けます。新旧のシステムに同じリクエストを流して結果に違いがないか自動で突き合わせる検証（シャドウ比較）を行い、互換性を確認した上で、万一すぐ戻せる手順を用意して段階的に切り替えます。</p></div><div><h3>バックエンドとフロントエンドの一貫した設計</h3><p>API仕様とデータ構造を軸に、高負荷にも耐えられるバックエンドと扱いやすい画面を一貫して設計します。処理の詰まりやデータベースの負荷集中を設計段階で防ぎ、外部サービスの不調時にも影響が広がりにくい作りにします。</p></div><div><h3>Pub/SubとBigQueryによる大規模データの収集・集計</h3><p>大量に発生するアクセスログや業務イベントをPub/Subで非同期に受け取り、BigQueryへ蓄積して集計します。同じデータが再送されたり遅れて届いたりしても二重計上しない設計と、読み取り量を抑えるテーブル分割により、データが増えても集計コストと処理時間を安定させます。</p></div></div>
   </section>
 </div>
 <section class="shell section related">
@@ -75,13 +75,13 @@
   <div class="service-grid"><a class="service-card" href="ai.html">
   <p class="service-label" lang="en">AI Adoption</p>
   <h3>AI導入支援</h3>
-  <p>コンテキストの収集・構造化（LLM-Wiki・グラフ等）を軸に、AIの進歩に合わせて更新し続ける実務基盤を構築。</p>
+  <p>AIに渡すコンテキストの収集・構造化（LLM-Wiki・グラフ等）を軸に、AIの進歩に合わせて更新し続ける業務基盤を構築。</p>
   <span class="card-arrow" aria-hidden="true">↗</span>
 </a>
 <a class="service-card" href="support.html">
   <p class="service-label" lang="en">Review, Load Test &amp; SES</p>
   <h3>設計レビュー・負荷試験・SES</h3>
-  <p>既存システムの設計レビュー、限界と壊れ方を測る負荷試験、SES（準委任）による開発チーム参画。</p>
+  <p>既存システムの設計レビュー、限界と復旧手順を確かめる負荷試験、開発チームへ直接入るSES（準委任）支援。</p>
   <span class="card-arrow" aria-hidden="true">↗</span>
 </a></div>
 </section>

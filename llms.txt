@@ -15,12 +15,12 @@
 
 ## 事業内容
 
-- [ソフトウェア受託開発](https://www.altago.jp/development.html): バックエンド・フロントエンド開発、VPN・mTLSによるセキュアな連携、シャドウ比較を用いた旧基盤刷新、大規模データ集計。
-- [AI導入支援](https://www.altago.jp/ai.html): コンテキストの収集・構造化（LLM-Wiki・グラフ等）を軸に、AIの進歩に合わせて更新し続ける実務基盤を構築。
-- [GCP運用](https://www.altago.jp/gcp.html): Pub/Sub・Cloud Run・BigQueryで大規模システムを安価に構築。テレビの視聴者参加型システム等の知見も運用に還元。
-- [カメラVMS](https://www.altago.jp/vms.html): 多拠点・多台数カメラの冗長VMS構築から、SoC対応カメラ・小型サーバーでの軽量AI推論とエッジ再送まで一貫設計。
-- [大規模負荷分散システム](https://www.altago.jp/distributed.html): 数十秒で跳ね上がるバースト負荷や継続的な高負荷に耐える設計、実測ベースの負荷試験、本番ハードニングと当日運用。
-- [設計レビュー・負荷試験・SES](https://www.altago.jp/support.html): 既存システムの設計レビュー、限界と壊れ方を測る負荷試験、SES（準委任）による開発チーム参画。
+- [ソフトウェア受託開発](https://www.altago.jp/development.html): バックエンド・フロントエンド開発、VPNや認証による安全なシステム連携、古い基盤の置き換え、大規模データ集計。
+- [AI導入支援](https://www.altago.jp/ai.html): AIに渡すコンテキストの収集・構造化（LLM-Wiki・グラフ等）を軸に、AIの進歩に合わせて更新し続ける業務基盤を構築。
+- [GCP運用](https://www.altago.jp/gcp.html): Pub/Sub・Cloud Run・BigQueryで大規模システムを低コストに構築・運用。テレビの視聴者参加型番組などの知見も還元。
+- [カメラVMS](https://www.altago.jp/vms.html): 多拠点・多台数カメラの映像管理や冗長録画から、SoC対応カメラ・小型サーバーでの軽量AI推論まで一貫設計。
+- [大規模負荷分散システム](https://www.altago.jp/distributed.html): 数十秒でアクセスが急増する状況や高い負荷が続くシステムに備えた設計、実測ベースの負荷試験、本番運用。
+- [設計レビュー・負荷試験・SES](https://www.altago.jp/support.html): 既存システムの設計レビュー、限界と復旧手順を確かめる負荷試験、開発チームへ直接入るSES（準委任）支援。
 
 ## 得意領域・技術体制
 

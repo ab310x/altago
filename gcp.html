@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="description" content="Pub/Sub・Cloud Run・BigQueryで大規模システムを安価に構築。テレビの視聴者参加型システム等の知見も運用に還元。">
+  <meta name="description" content="Pub/Sub・Cloud Run・BigQueryで大規模システムを低コストに構築・運用。テレビの視聴者参加型番組などの知見も還元。">
   <meta name="theme-color" content="#0c2b21">
   <title>GCP運用 | 株式会社ALTAGO</title>
   <link rel="canonical" href="https://www.altago.jp/gcp.html">
   <meta property="og:title" content="GCP運用 | 株式会社ALTAGO">
-  <meta property="og:description" content="Pub/Sub・Cloud Run・BigQueryで大規模システムを安価に構築。テレビの視聴者参加型システム等の知見も運用に還元。">
+  <meta property="og:description" content="Pub/Sub・Cloud Run・BigQueryで大規模システムを低コストに構築・運用。テレビの視聴者参加型番組などの知見も還元。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.altago.jp/gcp.html">
   <meta property="og:site_name" content="株式会社ALTAGO">
@@ -44,27 +44,27 @@
   <div class="page-intro">
     <p class="service-label" lang="en">Google Cloud Operations</p>
     <h1>GCP運用</h1>
-    <p>Pub/Sub、Cloud Run、BigQueryなどを組み合わせ、大規模なトラフィックやデータ処理に対応しながらランニングコストを抑えるGoogle Cloud基盤を構築・運用します。テレビの視聴者参加型システムのような高負荷・一発勝負の案件でも、こうしたGCP設計と運用のノウハウがそのまま活きています。</p>
+    <p>Pub/Sub、Cloud Run、BigQueryなどを組み合わせ、大規模なアクセスやデータ処理に対応しながら運用費を抑えるGoogle Cloud基盤を構築・運用します。テレビの視聴者参加型システムのような高負荷で止まれない案件でも、こうしたGCP設計と運用のノウハウがそのまま活きています。</p>
     <a class="button button-dark" href="contact.html">この分野について相談する</a>
   </div>
   <figure class="flow">
   <h2>構成例</h2>
-  <ol><li><strong>Pub/Sub</strong><span>バーストや大量イベントを非同期に吸収・配信</span></li>
-<li><strong>Cloud Run</strong><span>負荷連動の自動スケールで平常時コストを最小化</span></li>
-<li><strong>BigQuery</strong><span>パーティション設計で大規模データを安価に集計</span></li>
-<li><strong>IaC・SLO運用</strong><span>Terraform管理と実測ベースの監視・復旧手順</span></li></ol>
-  <figcaption>平常時は固定費を極力抑えつつ、ピーク時だけ必要なスループットを引き出す構成を、実負荷計測とメトリクスに基づき設計します。</figcaption>
+  <ol><li><strong>Pub/Sub</strong><span>大量イベントや急なアクセスを非同期に受け止める</span></li>
+<li><strong>Cloud Run</strong><span>負荷に応じて自動増減し平常時の費用を最小化</span></li>
+<li><strong>BigQuery</strong><span>対象期間を絞る設計で大規模データを安価に集計</span></li>
+<li><strong>監視・改善</strong><span>Terraform管理と実測ベースの監視・復旧手順</span></li></ol>
+  <figcaption>平常時は固定費を極力抑えつつ、ピーク時だけ必要な処理性能を引き出す構成を、実際の負荷と監視データをもとに設計します。</figcaption>
 </figure>
 </div>
 
 <div class="shell detail-grid">
   <section class="scenarios">
     <h2>よくあるご相談</h2>
-    <ul><li>Pub/Sub・Cloud Run・BigQueryなどを用い、大規模システムを安価なランニングコストで構築・運用したい</li><li>テレビ番組や大型キャンペーンのような急激なスパイク負荷にも耐えられるGCP構成と本番運用手順を整えたい</li><li>手作業で肥大化したGCP環境の構成・IAM・ネットワークをTerraformでIaC化し、コストと安全性を立て直したい</li><li>クォータ設計、障害の予兆検知、切り分け、復旧手順（Runbook）まで含めた本番に強い運用体制を作りたい</li></ul>
+    <ul><li>Pub/Sub・Cloud Run・BigQueryなどを用い、大規模システムを安価なランニングコストで構築・運用したい</li><li>テレビ番組や大型キャンペーンのような急激なアクセス増加にも耐えられるGCP構成と本番手順を整えたい</li><li>手作業で複雑になったGCP環境の構成や権限・ネットワークをコードで管理し、費用と安全性を立て直したい</li><li>障害の予兆検知、原因の切り分け、復旧手順まで含めた本番に強い運用体制を作りたい</li></ul>
   </section>
   <section class="approach">
     <h2>技術設計の考え方</h2>
-    <div><div><h3>Pub/Sub・Cloud Run・BigQueryで大規模処理と低コストを両立する</h3><p>ピークに合わせた常時過剰なサーバーを抱える代わりに、Pub/Subでバーストや大量イベントを非同期に吸収し、Cloud Runの同時実行数と最小・最大インスタンス制御で必要時だけスケールさせます。BigQueryのパーティショニング・クラスタリングや保持設計と合わせ、大規模システムを安価なランニングコストで運用します。</p></div><div><h3>テレビの視聴者参加型システムで磨いた本番運用のノウハウ</h3><p>放送連動の視聴者参加型システムのように数十秒でアクセスが急増する本番環境では、APIクォータ、コールドスタート、Pub/Sub滞留、リージョン・ネットワーク境界のわずかな見落としが致命傷になります。こうした止まれない現場のハードニングと当日運用で培った知見が、日々のGCP構築・運用にも活きています。</p></div><div><h3>TerraformによるIaC化と最小権限・閉域ネットワーク設計</h3><p>本番と検証環境の分離、Workload Identityやサービスアカウントの最小権限設計、VPC・Cloud VPN・ファイアウォール境界をTerraformでコード管理します。変更差分をレビュー可能な状態に保ち、設定ドリフトやオペレーションミスを防ぎます。</p></div><div><h3>SLO起点の観測性と実環境で通した復旧手順</h3><p>エラー率、テールレイテンシ、キューの未処理滞留、DB・ストレージ負荷など利用者影響に直結する指標で監視を設計します。バックアップからのリストアやフェイルオーバーは机上で終わらせず、実環境で手順と復旧時間を検証します。</p></div></div>
+    <div><div><h3>Pub/Sub・Cloud Run・BigQueryで大規模処理と低コストを両立する</h3><p>ピークに合わせて常時たくさんのサーバーを動かし続けるのではなく、Pub/Subで大量のイベントを受け止め、Cloud Runで必要なときだけ処理能力を増減させます。BigQueryのテーブル分割やデータ保持設計と組み合わせることで、大規模システムでも安価なランニングコストを維持します。</p></div><div><h3>テレビの視聴者参加型システムで磨いた本番運用のノウハウ</h3><p>放送連動の視聴者参加型システムのように数十秒でアクセスが急増する現場では、クラウドの上限設定、起動の遅れ、処理の詰まりなど、わずかな見落としが障害につながります。こうした一発勝負の本番運用で培った知見が、通常のWebサービスやデータ基盤のGCP運用にも活きています。</p></div><div><h3>Terraformによるコード管理と安全な権限・ネットワーク設計</h3><p>本番と検証環境の分離、必要最小限のアクセス権限、VPNによる閉域接続などをTerraformでコード管理します。設定変更の内容を事前に確認できる仕組みを整え、手作業による設定のずれや操作ミスを防ぎます。</p></div><div><h3>利用者への影響を見逃さない監視と、試して確認する復旧手順</h3><p>エラー率、応答の遅れ、処理待ちの増加など、利用者に影響が出るサインを軸に監視を設計します。バックアップからの復元や切り替えは手順書だけで終わらせず、実際の環境で動かして復旧時間を確かめます。</p></div></div>
   </section>
 </div>
 <section class="shell section related">
@@ -75,13 +75,13 @@
   <div class="service-grid"><a class="service-card" href="distributed.html">
   <p class="service-label" lang="en">Distributed Systems</p>
   <h3>大規模負荷分散システム</h3>
-  <p>数十秒で跳ね上がるバースト負荷や継続的な高負荷に耐える設計、実測ベースの負荷試験、本番ハードニングと当日運用。</p>
+  <p>数十秒でアクセスが急増する状況や高い負荷が続くシステムに備えた設計、実測ベースの負荷試験、本番運用。</p>
   <span class="card-arrow" aria-hidden="true">↗</span>
 </a>
 <a class="service-card" href="support.html">
   <p class="service-label" lang="en">Review, Load Test &amp; SES</p>
   <h3>設計レビュー・負荷試験・SES</h3>
-  <p>既存システムの設計レビュー、限界と壊れ方を測る負荷試験、SES（準委任）による開発チーム参画。</p>
+  <p>既存システムの設計レビュー、限界と復旧手順を確かめる負荷試験、開発チームへ直接入るSES（準委任）支援。</p>
   <span class="card-arrow" aria-hidden="true">↗</span>
 </a></div>
 </section>
