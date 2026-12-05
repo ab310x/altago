@@ -1,0 +1,660 @@
+"""Build the ALTAGO production website. Run with python3 -B _source/build.py."""
+
+import json
+import shutil
+from datetime import date
+from html import escape
+from pathlib import Path
+
+from services import SERVICES
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+SITE_URL = "https://www.altago.jp"
+NAV = [
+    ("services", "事業内容"),
+    ("strengths", "得意領域"),
+    ("tech", "技術・体制"),
+    ("works", "開発実績"),
+    ("company", "会社概要"),
+    ("contact", "お問い合わせ"),
+]
+SERVICE_BY_SLUG = {service["slug"]: service for service in SERVICES}
+EMAIL = "info@altago.jp"
+
+WORKS = [
+    "各種受託開発案件多数",
+    "新聞社の紙面ビューアーのバックエンド開発",
+    "テレビの視聴者参加型システムの設計・実装・運用",
+    "各種大規模負荷分散システムの設計・実装・運用",
+]
+
+GENERATED_SLUGS = []
+
+
+def page_url(slug):
+    return f"{SITE_URL}/" if slug == "index" else f"{SITE_URL}/{slug}.html"
+
+
+def brand():
+    return """<a class="brand" href="./" aria-label="株式会社ALTAGO ホーム">
+  <img src="logo-sm.jpg" alt="" width="34" height="34">
+  <span>ALTAGO</span>
+</a>"""
+
+
+def navigation(current="", include_privacy=False):
+    links = []
+    for slug, label in NAV:
+        attributes = ' aria-current="page"' if current == slug else ""
+        if current in SERVICE_BY_SLUG and slug == "services":
+            attributes = ' aria-current="location"'
+        if slug == "contact":
+            attributes += ' class="nav-contact"'
+        links.append(f'<a href="{slug}.html"{attributes}>{label}</a>')
+    if include_privacy:
+        attributes = ' aria-current="page"' if current == "privacy" else ""
+        links.append(f'<a href="privacy.html"{attributes}>プライバシーポリシー</a>')
+    return "".join(links)
+
+
+def home_json_ld():
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": f"{SITE_URL}/#organization",
+                "name": "株式会社ALTAGO",
+                "alternateName": ["ALTAGO", "ALTAGO INC.", "株式会社アルタゴ", "アルタゴ"],
+                "url": f"{SITE_URL}/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": f"{SITE_URL}/logo1.jpg",
+                    "width": 1254,
+                    "height": 1254,
+                },
+                "image": f"{SITE_URL}/og-image.png",
+                "email": EMAIL,
+                "description": (
+                    "ソフトウェア受託開発、コンテキスト設計を軸にしたAI導入支援、低コストな大規模GCP運用、"
+                    "エッジAI連携のカメラVMS、バースト負荷に耐える大規模負荷分散システム、設計レビュー・負荷試験・SESを手がけるエンジニアリング会社。"
+                ),
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "contactType": "customer support",
+                    "email": EMAIL,
+                    "availableLanguage": "ja",
+                },
+                "knowsAbout": [
+                    "ソフトウェア受託開発",
+                    "AI導入支援",
+                    "コンテキストエンジニアリング",
+                    "LLM-Wiki",
+                    "ナレッジグラフ",
+                    "MCP",
+                    "Google Cloud",
+                    "Pub/Sub",
+                    "Cloud Run",
+                    "BigQuery",
+                    "カメラVMS",
+                    "エッジAI",
+                    "大規模負荷分散システム",
+                    "バーストトラフィック",
+                    "設計レビュー",
+                    "負荷試験",
+                    "SES",
+                    "Rust",
+                    "Fastly",
+                ],
+                "hasOfferCatalog": {
+                    "@type": "OfferCatalog",
+                    "name": "事業内容",
+                    "itemListElement": [
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": service["title"],
+                                "description": service["summary"],
+                                "url": page_url(service["slug"]),
+                            },
+                        }
+                        for service in SERVICES
+                    ],
+                },
+            },
+            {
+                "@type": "Person",
+                "@id": f"{SITE_URL}/#abe",
+                "name": "阿部 哲士",
+                "jobTitle": "代表取締役",
+                "worksFor": {"@id": f"{SITE_URL}/#organization"},
+                "hasCredential": {
+                    "@type": "EducationalOccupationalCredential",
+                    "credentialCategory": "degree",
+                    "name": "博士（工学）",
+                },
+                "description": (
+                    "2001年よりCDN事業者にてGSLB DNS、独自キャッシュサーバー、大規模広告配信システムの開発・運用と"
+                    "ネットワーク運用部門を担当。その後、放送・新聞・映像・AI領域のバックエンド開発を手がける。"
+                ),
+            },
+            {
+                "@type": "Person",
+                "@id": f"{SITE_URL}/#nakagawa",
+                "name": "中川 奏子",
+                "jobTitle": "代表取締役",
+                "worksFor": {"@id": f"{SITE_URL}/#organization"},
+            },
+            {
+                "@type": "WebSite",
+                "@id": f"{SITE_URL}/#website",
+                "url": f"{SITE_URL}/",
+                "name": "株式会社ALTAGO",
+                "inLanguage": "ja",
+                "publisher": {"@id": f"{SITE_URL}/#organization"},
+            },
+        ],
+    }
+    return '  <script type="application/ld+json">\n' + json.dumps(graph, ensure_ascii=False, indent=2) + "\n  </script>\n"
+
+
+def write_page(slug, title, description, body, extra_head=""):
+    GENERATED_SLUGS.append(slug)
+    doc_title = f"{title} | 株式会社ALTAGO" if slug != "index" else title
+    canonical = page_url(slug)
+    html = f"""<!doctype html>
+<!-- Generated by _source/build.py. -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="description" content="{escape(description)}">
+  <meta name="theme-color" content="#0c2b21">
+  <title>{escape(doc_title)}</title>
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:title" content="{escape(doc_title)}">
+  <meta property="og:description" content="{escape(description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:site_name" content="株式会社ALTAGO">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="{SITE_URL}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+{extra_head}</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      {brand()}
+      <nav class="header-nav" aria-label="メインナビゲーション">{navigation(slug)}</nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+{body}
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      {brand()}
+      <nav aria-label="フッターナビゲーション">{navigation(slug, include_privacy=True)}</nav>
+      <small>© ALTAGO INC.</small>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+    (ROOT / f"{slug}.html").write_text(html, encoding="utf-8")
+    if DIST.exists():
+        (DIST / f"{slug}.html").write_text(html, encoding="utf-8")
+
+
+def card(service):
+    return f"""<a class="service-card" href="{service["slug"]}.html">
+  <p class="service-label" lang="en">{escape(service["label"])}</p>
+  <h3>{escape(service["title"])}</h3>
+  <p>{escape(service["summary"])}</p>
+  <span class="card-arrow" aria-hidden="true">↗</span>
+</a>"""
+
+
+def service_grid(services):
+    return '<div class="service-grid">' + "\n".join(map(card, services)) + "</div>"
+
+
+def breadcrumb(title, service=False):
+    parent = '<li><a href="services.html">事業内容</a></li>' if service else ""
+    return f"""<nav class="shell breadcrumb" aria-label="パンくずリスト">
+  <ol><li><a href="./">ホーム</a></li>{parent}<li aria-current="page">{escape(title)}</li></ol>
+</nav>"""
+
+
+def intro(title, lead):
+    return breadcrumb(title) + f"""<section class="shell page-intro">
+  <h1>{escape(title)}</h1><p>{escape(lead)}</p>
+</section>"""
+
+
+def contact_band(title="技術的なご相談"):
+    return f"""<section class="shell section">
+  <div class="contact-band">
+    <div><h2>{escape(title)}</h2>
+    <p>新規のアーキテクチャ設計、既存基盤の刷新・パリティ検証、AIのコンテキスト設計、負荷試験や本番運用まで。課題整理の段階からエンジニアが直接対応します。</p></div>
+    <a class="button button-bright" href="contact.html">お問い合わせ</a>
+  </div>
+</section>"""
+
+
+def work_list():
+    entries = "\n".join(f'<li class="work-card">{escape(title)}</li>' for title in WORKS)
+    return f'<ul class="work-grid" role="list">\n{entries}\n</ul>'
+
+
+def internal_case(study):
+    entries = "\n".join(f"<li>{escape(example)}</li>" for example in study["examples"])
+    return f"""<section class="shell case-study">
+  <div class="scenarios">
+    <h2>{escape(study["title"])}</h2>
+    <p>{escape(study["lead"])}</p>
+    <ul>{entries}</ul>
+  </div>
+</section>"""
+
+
+def flow_panel(title, steps, note):
+    rows = "\n".join(f"<li><strong>{escape(label)}</strong><span>{escape(detail)}</span></li>"
+                     for label, detail in steps)
+    return f"""<figure class="flow">
+  <h2>{escape(title)}</h2>
+  <ol>{rows}</ol>
+  <figcaption>{escape(note)}</figcaption>
+</figure>"""
+
+
+def home():
+    title = "株式会社ALTAGO｜設計・実装から本番運用まで"
+    lead = "受託開発、AI導入支援、GCP運用、カメラVMS、大規模負荷分散、設計レビュー・負荷試験・SES。株式会社ALTAGOはCDN・大規模配信基盤の知見をもとに、設計・実装から本番運用まで一貫して担うエンジニアリング会社です。"
+    write_page("index", title, lead, f"""
+<section class="hero">
+  <div class="hero-copy">
+    <p class="hero-company">株式会社ALTAGO</p>
+    <h1>設計から、<br>本番運用まで。</h1>
+    <p class="hero-lead">バックエンド・フロントエンド開発、コンテキスト設計を軸にしたAI導入、低コストな大規模GCP運用、エッジAI連携のカメラVMS、バーストに耐える負荷分散まで。25年のネットワーク・大規模配信の知見をもとに、つくったエンジニア自身が本番まで支えます。</p>
+    <div class="actions">
+      <a class="button button-bright" href="services.html">事業内容を見る <span aria-hidden="true">↗</span></a>
+      <a class="hero-link" href="works.html">開発実績を見る</a>
+    </div>
+  </div>
+  <img class="hero-image" src="hero-art.webp" alt="" width="1440" height="960" fetchpriority="high">
+</section>
+<section class="section shell" aria-labelledby="home-services">
+  <div class="section-heading">
+    <h2 id="home-services">事業内容</h2>
+    <p>新規アーキテクチャの設計から、レガシー基盤の刷新、AIの実務実装、止まれない本番環境の負荷・コスト最適化まで。技術課題の核心から対応します。</p>
+  </div>
+  {service_grid(SERVICES)}
+  <section class="scenarios strength-teaser" aria-labelledby="home-strengths">
+    <div>
+      <h2 id="home-strengths">得意領域</h2>
+      <p>落ちない前提で、つくらない。数十秒で跳ね上がるバースト負荷や止まれない本番環境に向けて、受信・保存・集計・配信を分離し、実測ベースの負荷試験と復旧手順まで設計します。</p>
+    </div>
+    <a class="text-link" href="strengths.html">得意領域と設計方針を見る <span aria-hidden="true">↗</span></a>
+  </section>
+</section>
+<section class="work-section" aria-labelledby="home-works">
+  <div class="section shell">
+    <div class="section-heading">
+      <h2 id="home-works">開発実績</h2>
+      <a class="text-link" href="works.html">実績一覧へ <span aria-hidden="true">↗</span></a>
+    </div>
+    {work_list()}
+  </div>
+</section>
+{contact_band()}
+""", extra_head=home_json_ld())
+
+
+def service_page(service):
+    title = service["title"]
+    lead = service["lead"]
+    heading = {
+        "development": "ソフトウェア<wbr>受託開発",
+        "distributed": "大規模負荷分散<br>システム",
+        "support": "設計レビュー・<br>負荷試験・SES",
+    }.get(service["slug"], escape(title))
+    scenarios = "".join(f"<li>{escape(scenario)}</li>" for scenario in service["scenarios"])
+    approach = "".join(f"<div><h3>{escape(h)}</h3><p>{escape(detail)}</p></div>"
+                       for h, detail in service["approach"])
+    related = [SERVICE_BY_SLUG[slug] for slug in service["related"]]
+    study = service.get("case_study")
+    study_section = internal_case(study) if study else ""
+    write_page(service["slug"], title, service["summary"], f"""
+{breadcrumb(title, service=True)}
+<div class="shell service-hero">
+  <div class="page-intro">
+    <p class="service-label" lang="en">{escape(service["label"])}</p>
+    <h1>{heading}</h1>
+    <p>{escape(lead)}</p>
+    <a class="button button-dark" href="contact.html">この分野について相談する</a>
+  </div>
+  {flow_panel("構成例", service["flow"], service["flow_note"])}
+</div>
+{study_section}
+<div class="shell detail-grid">
+  <section class="scenarios">
+    <h2>よくあるご相談</h2>
+    <ul>{scenarios}</ul>
+  </section>
+  <section class="approach">
+    <h2>技術設計の考え方</h2>
+    <div>{approach}</div>
+  </section>
+</div>
+<section class="shell section related">
+  <div class="section-heading">
+    <h2>関連サービス</h2>
+    <a class="text-link" href="services.html">事業一覧へ <span aria-hidden="true">↗</span></a>
+  </div>
+  {service_grid(related)}
+</section>
+""")
+
+
+def strengths_page():
+    title = "得意領域"
+    lead = "販売開始、応募締切、テレビ番組の視聴者参加など、数十秒のうちに秒間数万リクエスト以上へ跳ね上がるバースト負荷や、高い負荷が続くシステムを得意としています。サーバー増設だけでは捌けない負荷に対し、受信・保存・集計・参照を分離して設計し、実測ベースの負荷試験と本番当日の運用まで一貫して担います。"
+    steps = [
+        ("受信", "CDNエッジで受け止め、JWT検証・レート制御・締切を判定"),
+        ("保存", "受理イベントをPub/Sub等のキューと先行書き込みログへ保全"),
+        ("集計", "重複排除と加算設計により、途中停止しても再計算で復元"),
+        ("配信", "インメモリ集計と別系統の参照APIで結果を即時配信"),
+    ]
+    note = "落ちない前提でつくらず、障害時は保存済みのイベントログをリプレイして同一の結果を復元できる構成を採ります。"
+    write_page("strengths", title, lead, f"""
+{breadcrumb(title)}
+<div class="shell service-hero">
+  <div class="page-intro">
+    <h1>{title}</h1>
+    <p>{lead}</p>
+    <a class="button button-dark" href="distributed.html">大規模負荷分散の事業内容を見る</a>
+  </div>
+  {flow_panel("リアルタイム集計の構成例", steps, note)}
+</div>
+<div class="shell detail-grid">
+  <section class="scenarios approach">
+    <h2>設計・運用方針</h2>
+    <div>
+      <div><h3>戻せることを、先に決める</h3><p>本番は必ず想定を外れます。受理したイベントは先行書き込みログへ残し、処理が止まっても再生して同じ結果へ戻せる構造と復旧手順（Runbook）を本番前に通します。</p></div>
+      <div><h3>つくった人が、運用する</h3><p>設計と実装を担当したエンジニア自身が本番運用に入り、引き継ぎの隙間をなくします。進行に合わせて受付の開始、締切、集計確定を判断します。</p></div>
+      <div><h3>測ってから、決める</h3><p>机上の見積もりだけで構成を決めず、想定ピークの数倍の負荷を実環境へ流します。性能の限界、壊れ方、復旧に要する時間まで実測してから構成を確定します。</p></div>
+    </div>
+  </section>
+  <section class="approach">
+    <h2>リアルタイム集計・参加型システム</h2>
+    <div>
+      <div><h3>受け切る</h3><p>事前にエッジへ積むもの、負荷時に捨ててよいもの、絶対に落とせないデータを最初に切り分けます。CDNと非同期のメッセージ基盤で受信口を軽く保ち、後段の遅延が受付に波及しない構成にします。</p></div>
+      <div><h3>落とさず数える</h3><p>受理したイベントは集計前にログとキューへ永続化します。冪等キーによる二重計上防止と加算型の集計設計により、ノード障害が起きても記録から同じ結果を再現できます。</p></div>
+      <div><h3>その場で返す</h3><p>集計値はインメモリで保持し、結果参照APIを書き込み経路から完全に分離します。投票や応募が集中している最中でも、結果表示や管理画面の応答を落としません。</p></div>
+      <div><h3>進行に合わせて運用する</h3><p>投票、クイズの正誤判定、ポイント配分、応募・抽選などの進行に合わせ、受付の開始・締切・集計確定の条件と手順を事前にリハーサルして本番に臨みます。</p></div>
+    </div>
+  </section>
+</div>
+<section class="shell section approach strengths-faq" aria-labelledby="strengths-questions">
+  <div class="section-heading"><h2 id="strengths-questions">よくある質問</h2></div>
+  <div>
+    <div><h3>サーバーを増やすだけではアクセス集中に対応できないのですか？</h3><p>数十秒でピークに達するバースト負荷はオートスケールが間に合わず、DBのロック競合や接続枯渇で破綻します。エッジでの切り分け、非同期化、読み書き分離と冪等集計を設計段階から組み込む必要があります。</p></div>
+    <div><h3>設計レビューや負荷試験だけでも依頼できますか？</h3><p>はい。既存システムのアーキテクチャレビューや、想定ピークを超える負荷試験のみのご依頼にも対応します。性能限界と壊れ方、復旧手順まで実測して報告します。</p></div>
+    <div><h3>本番当日の運用も依頼できますか？</h3><p>はい。設計・実装を担当した本人が本番運用に入り、監視・切り分けから受付の開始、締切、集計結果の確定まで進行に合わせて対応します。</p></div>
+    <div><h3>既存の開発チームに参画してもらえますか？</h3><p>はい。受託開発に加え、SES（準委任）としてお客様の開発チームに参画し、バックエンド、インフラ、AI領域の設計・実装・運用を直接支援します。</p></div>
+  </div>
+</section>
+{contact_band()}
+""")
+
+
+def tech_page():
+    title = "技術・開発体制"
+    lead = "ALTAGOが本番システムで扱う技術スタック、品質・セキュリティを支える検証プラクティス、ご契約形態と開発の進め方をまとめています。"
+    steps = [
+        ("調査・整理", "既存環境・負荷特性・運用制約・守るべきデータを把握"),
+        ("設計・検証", "境界設計・方式比較・実機や試作で技術リスクを解消"),
+        ("実装・試験", "実装と並行しシャドウ比較・負荷試験・定量評価を実施"),
+        ("運用・更新", "Runbook整備と当日運用、AI・負荷変化に合わせ継続更新"),
+    ]
+    note = "要件やフェーズに応じ、受託開発・SES（準委任）・スポットの設計レビューや負荷試験から最適な関わり方を選びます。"
+    stacks = [
+        (
+            "バックエンド・フロントエンド",
+            "Rust / Scala / Java / Python / TypeScript / C・C++ / React / Next.js / iOS・Android",
+            "高スループットな集計基盤やAPI、旧世代JVM基盤からのRustリプレイス、Web管理画面・スマートフォンアプリ開発まで一貫対応します。",
+        ),
+        (
+            "クラウド・分散・データ基盤",
+            "Google Cloud（Pub/Sub / Cloud Run / BigQuery）/ Fastly / Terraform / PostgreSQL（Patroni・HAProxy・keepalived）/ Redis / NATS / etcd / Elasticsearch",
+            "バースト耐性と平常時コスト最適化を両立するクラウド構成や、Active/Standby冗長化を備えたオンプレミス・ハイブリッド基盤をコード管理で構築します。",
+        ),
+        (
+            "AI・コンテキスト・エッジ画像認識",
+            "LLM・AIエージェント / LLM-Wiki・ナレッジグラフ / MCP / PyTorch / ONNX・INT8量子化 / YOLOX・CRNN・軽量CNN / NVIDIA DeepStream / AXIS ACAP（ARTPEC・DLPU）",
+            "業務コンテキストの収集・構造化からエージェント連携、SoC搭載カメラや小型サーバー向け軽量モデルの学習・量子化まで実運用ベースで手がけます。",
+        ),
+        (
+            "映像・ネットワーク・セキュリティ",
+            "MediaMTX（RTSP・RTMP・WebRTC WHEP・LL-HLS）/ VPN・閉域網 / mTLS・PKI・CRL / JWT・JWKS / OIDC / BGP・GSLB DNS / nftables / Prometheus・Grafana・DCGM",
+            "多台数カメラの低遅延配信と冗長録画、クライアント証明書によるmTLSや鍵ローテーション、GPUを含むフル観測性まで本番品質で設計します。",
+        ),
+    ]
+    stack_cards = "\n".join(
+        f"""<article class="stack-card">
+  <h3>{escape(name)}</h3>
+  <p class="stack-tags">{escape(tags)}</p>
+  <p>{escape(desc)}</p>
+</article>"""
+        for name, tags, desc in stacks
+    )
+    write_page("tech", title, lead, f"""
+{breadcrumb(title)}
+<div class="shell service-hero">
+  <div class="page-intro">
+    <h1>{title}</h1>
+    <p>{lead}</p>
+    <a class="button button-dark" href="support.html">技術支援・レビュー・SESを見る</a>
+  </div>
+  {flow_panel("開発・支援の進め方", steps, note)}
+</div>
+<section class="shell section" aria-labelledby="tech-stack">
+  <div class="section-heading">
+    <h2 id="tech-stack">対応技術スタック</h2>
+    <p>案件の要件・運用制約・コスト条件に合わせて選定し、本番環境で実運用している技術領域です。</p>
+  </div>
+  <div class="stack-grid">
+    {stack_cards}
+  </div>
+</section>
+<div class="shell detail-grid">
+  <section class="scenarios approach">
+    <h2>ご契約・関わり方</h2>
+    <div>
+      <div><h3>受託開発（請負）</h3><p>要件整理から設計・実装・負荷試験・移行・保守まで一貫して担当します。</p></div>
+      <div><h3>SES・チーム参画（準委任）</h3><p>お客様の開発チームに直接入り、バックエンド・インフラ・AIの設計と実装を推進します。</p></div>
+      <div><h3>設計レビュー・負荷試験（スポット）</h3><p>既存システムのボトルネック調査、負荷試験、移行計画や構成のセカンドオピニオンに対応します。</p></div>
+      <div><h3>本番運用・継続改善</h3><p>イベント当日の進行連動運用、GCP・VMSの監視と費用最適化、AI基盤の継続更新を担います。</p></div>
+    </div>
+  </section>
+  <section class="approach">
+    <h2>品質・セキュリティを支える実践</h2>
+    <div>
+      <div><h3>シャドウ比較による移行パリティ検証</h3><p>旧システムからの置き換えでは、新旧APIへ並行トラフィックを流してレスポンス差分を機械的に検証し、仕様の取りこぼしを防ぎます。</p></div>
+      <div><h3>実測ベースの負荷試験とRunbook整備</h3><p>想定ピークの数倍の負荷で限界点と壊れ方を計測し、締切制御・縮退・復旧手順をRunbookとして本番前に通します。</p></div>
+      <div><h3>VPN・mTLS・鍵ローテーションを前提とした設計</h3><p>閉域網接続、クライアント証明書によるmTLSとCRL失効管理、JWT/JWKSやWebhook署名鍵の無停止ローテーション、最小権限IAMを標準的に組み込みます。</p></div>
+      <div><h3>固定評価セットによるAI・モデル精度の継続検証</h3><p>生成AIのコンテキスト基盤でもエッジ画像認識モデルでも、固定テストセットで定量評価を回し、モデル進歩や現場データ追加に合わせて安全に更新します。</p></div>
+    </div>
+  </section>
+</div>
+{contact_band()}
+""")
+
+
+def privacy_page():
+    title = "プライバシーポリシー"
+    lead = "株式会社ALTAGO（以下「当社」）は、お問い合わせや業務のご相談を通じてお預かりする個人情報を適切に取り扱い、保護します。"
+    write_page("privacy", title, lead, intro(title, lead) + f"""
+<section class="shell section approach privacy-body" aria-labelledby="privacy-sections">
+  <h2 id="privacy-sections" class="sr-only">個人情報の取り扱い</h2>
+  <div>
+    <div><h3>1. 個人情報の取得と利用目的</h3><p>当社は、お問い合わせや業務のご相談に際して取得した氏名、会社名、メールアドレス、ご相談内容等の個人情報を、以下の目的の範囲内で利用します。お問い合わせへの回答・連絡、見積り・契約手続きおよび業務遂行上の連絡、システム運用・保守対応およびサービス品質の改善。</p></div>
+    <div><h3>2. 第三者提供の制限</h3><p>当社は、法令に基づく場合または人の生命・身体・財産の保護のために必要がある場合を除き、ご本人の同意なく個人情報を第三者へ提供しません。</p></div>
+    <div><h3>3. 安全管理措置</h3><p>当社は、お預かりした個人情報の漏えい、滅失または毀損を防止するため、アクセス制御、最小権限による権限管理、通信経路の暗号化その他適切な安全管理措置を講じます。</p></div>
+    <div><h3>4. 業務委託先の監督</h3><p>利用目的の達成に必要な範囲内で個人情報の取り扱いを外部へ委託する場合は、適切な管理水準を満たす委託先を選定し、必要な監督を行います。</p></div>
+    <div><h3>5. 開示・訂正・利用停止等のご請求</h3><p>ご本人から自己の個人情報の開示、訂正、追加、削除、利用停止等のご請求があった場合は、ご本人確認の上、法令の定めに従い速やかに対応します。</p></div>
+    <div><h3>6. お問い合わせ窓口</h3><p>個人情報の取り扱いに関するお問い合わせは、株式会社ALTAGO 個人情報保護窓口（<a href="mailto:{EMAIL}">{EMAIL}</a>）までご連絡ください。</p></div>
+    <div><h3>7. 本ポリシーの改定</h3><p>当社は、法令の改正や業務内容の変更に応じて本ポリシーを改定することがあります。改定後の内容は本ウェブサイト上に掲載した時点から効力を生じます。</p></div>
+  </div>
+</section>
+""")
+
+
+def overview_pages():
+    lead = "ソフトウェア受託開発、AI導入支援、GCP運用、カメラVMS、大規模負荷分散、設計レビュー・負荷試験・SESの6領域を中心に、設計・実装から本番運用まで一貫して担います。"
+    write_page("services", "事業内容", lead, intro("事業内容", lead) + f"""
+<section class="shell section listing" aria-labelledby="service-list">
+  <h2 id="service-list" class="sr-only">サービス一覧</h2>
+  {service_grid(SERVICES)}
+</section>
+{contact_band()}
+""")
+    lead = "守秘義務のため個別の案件名や詳細仕様は非公開としています。バックエンド開発、新聞・放送向け基盤、大規模負荷分散を中心に、設計・実装から本番運用まで手がけています。"
+    write_page("works", "開発実績", lead, intro("開発実績", lead) + f"""
+<section class="shell section listing" aria-labelledby="work-list">
+  <h2 id="work-list" class="sr-only">事例一覧</h2>
+  {work_list()}
+</section>
+{contact_band()}
+""")
+    lead = "株式会社ALTAGOは、関わる案件を絞り、一つひとつに技術で深く入るエンジニアリング会社です。CDN・ネットワーク基盤や大規模配信で培った設計力をもとに、設計・実装から本番運用まで一貫して向き合います。"
+    write_page("company", "会社概要", lead, intro("会社概要", lead) + f"""
+<section class="shell detail-grid company-grid">
+  <div class="mission">
+    <h2>ミッション</h2>
+    <p>技術と人の可能性をつなぎ、<br>より良い選択肢を社会に増やす。</p>
+  </div>
+  <div>
+    <h2>会社情報</h2>
+    <dl class="company-table">
+      <div><dt>会社名</dt><dd>株式会社ALTAGO（アルタゴ）</dd></div>
+      <div><dt>代表取締役</dt><dd>阿部 哲士<br>中川 奏子</dd></div>
+      <div><dt>資本金</dt><dd>500万円</dd></div>
+      <div><dt>事業内容</dt><dd>ソフトウェア受託開発、AI導入支援、GCP運用、カメラVMS、大規模負荷分散システム、SES、スマートフォンアプリ開発</dd></div>
+    </dl>
+    <section class="company-bio">
+      <h2>代表略歴</h2>
+      <h3>阿部 哲士</h3>
+      <p>博士（工学）。2001年よりCDN事業者にてGSLB DNS、独自キャッシュサーバー、大規模広告配信システムの開発・運用とネットワーク運用部門を担当。その後、放送・新聞・映像・AI領域のバックエンド開発を手がけています。</p>
+    </section>
+  </div>
+</section>
+{contact_band()}
+""")
+    lead = "新規開発のアーキテクチャ設計、既存システムの刷新やボトルネック調査、AIのコンテキスト設計・業務組み込み、負荷試験・設計レビュー、SESでのチーム参画まで。検討段階からエンジニアが直接ご相談を承ります。"
+    write_page("contact", "お問い合わせ", lead, intro("お問い合わせ", lead) + f"""
+<section class="shell detail-grid contact-grid">
+  <div class="mission">
+    <h2>メールでのお問い合わせ</h2>
+    <a class="email-link" href="mailto:{EMAIL}">{EMAIL}</a>
+    <a class="button button-bright" href="mailto:{EMAIL}?subject=ALTAGO%E3%81%B8%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールアプリを開く <span aria-hidden="true">↗</span></a>
+    <p class="privacy-note">お送りいただいた情報は、<a href="privacy.html">プライバシーポリシー</a>に基づき適切に管理します。</p>
+  </div>
+  <div class="scenarios">
+    <h2>ご相談時にお聞きしたいこと</h2>
+    <p>現時点で把握されている範囲で構いません。次の内容をお知らせいただけるとスムーズです。</p>
+    <ul>
+      <li>解決したい技術課題や、開発・刷新・AI化を検討しているシステムや業務の概要</li>
+      <li>想定する規模感（トラフィック量、データ量、カメラ台数・拠点数、連携先の既存環境など）</li>
+      <li>ご希望の関わり方（受託開発、設計レビュー・負荷試験、AI導入・運用支援、SESでの参画）と時期</li>
+    </ul>
+  </div>
+</section>
+""")
+
+
+def write_metadata_and_sync_dist():
+    today = date.today().isoformat()
+    url_entries = "\n".join(
+        f"  <url>\n    <loc>{page_url(slug)}</loc>\n    <lastmod>{today}</lastmod>\n  </url>"
+        for slug in GENERATED_SLUGS
+    )
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{url_entries}\n"
+        "</urlset>\n"
+    )
+    (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+    service_lines = "\n".join(
+        f"- [{s['title']}]({page_url(s['slug'])}): {s['summary']}"
+        for s in SERVICES
+    )
+    work_lines = "\n".join(f"- {w}" for w in WORKS)
+    llms = f"""# 株式会社ALTAGO（アルタゴ / ALTAGO INC.）
+
+> ソフトウェア受託開発、コンテキスト設計を軸にしたAI導入支援、Pub/Sub・Cloud Run・BigQueryを用いた低コストな大規模GCP運用、エッジAI連携のカメラVMS、バースト負荷に耐える大規模負荷分散システム、設計レビュー・負荷試験・SESを手がけるエンジニアリング会社。
+
+- Webサイト: {SITE_URL}/
+- 問い合わせ: {EMAIL}
+
+## 会社概要
+
+- 会社名: 株式会社ALTAGO（アルタゴ）
+- 代表取締役: 阿部 哲士、中川 奏子
+- 資本金: 500万円
+- ミッション: 技術と人の可能性をつなぎ、より良い選択肢を社会に増やす。
+- 代表略歴: 阿部 哲士｜博士（工学）。2001年よりCDN事業者にてGSLB DNS、独自キャッシュサーバー、大規模広告配信システムの開発・運用とネットワーク運用部門を担当。その後、放送・新聞・映像・AI領域のバックエンド開発を手がける。
+
+## 事業内容
+
+{service_lines}
+
+## 得意領域・技術体制
+
+- [得意領域]({page_url("strengths")}): 秒間数万リクエスト以上へ跳ね上がるバースト負荷や継続的な高負荷に対し、CDNエッジ・非同期キュー・先行書き込みログ・冪等な加算集計・参照API分離を設計し、負荷試験と本番当日の運用まで一貫して担う。
+- [技術・開発体制]({page_url("tech")}): Rust / Scala / Python / TypeScript、Google Cloud（Pub/Sub / Cloud Run / BigQuery）、Fastly、Terraform、MediaMTX・DeepStream・AXIS ACAP・INT8量子化、LLM-Wiki・ナレッジグラフ・MCP、VPN・mTLS・PKI/CRL・JWKS運用。シャドウ比較によるパリティ検証、実測負荷試験とRunbook整備、固定評価セットによる継続検証を実践。
+
+## 開発実績
+
+守秘義務のため個別の案件名や詳細仕様は非公開。
+
+{work_lines}
+
+## 自社稼働中のAI自動化事例
+
+- オンラインミーティングの議事録から仕様変更やタスクを抽出し、自動でプルリクエストを作成する開発フロー
+- 契約・稼働コンテキストをもとにした請求書の自動発行
+- 請求書・領収書の経理システムへの自動入力
+- 自動交通費精算
+"""
+    (ROOT / "llms.txt").write_text(llms, encoding="utf-8")
+
+    if DIST.exists():
+        for name in ("styles.css", "hero-art.webp", "sitemap.xml", "llms.txt"):
+            src = ROOT / name
+            if src.exists():
+                shutil.copy2(src, DIST / name)
+
+
+if __name__ == "__main__":
+    home()
+    overview_pages()
+    strengths_page()
+    tech_page()
+    privacy_page()
+    for service in SERVICES:
+        service_page(service)
+    write_metadata_and_sync_dist()
