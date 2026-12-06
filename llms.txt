@@ -29,6 +29,10 @@
 - [得意領域](https://www.altago.jp/strengths.html): 秒間数万リクエスト以上へ跳ね上がるバースト負荷や継続的な高負荷に対し、CDNエッジ・非同期キュー・先行書き込みログ・冪等な加算集計・参照API分離を設計し、負荷試験と本番当日の運用まで一貫して担う。
 - [技術・開発体制](https://www.altago.jp/tech.html): Rust / Scala / Python / TypeScript、Google Cloud（Pub/Sub / Cloud Run / BigQuery）、Fastly、Terraform、MediaMTX・DeepStream・AXIS ACAP・INT8量子化、LLM-Wiki・ナレッジグラフ・MCP、VPN・mTLS・PKI/CRL・JWKS運用。シャドウ比較によるパリティ検証、実測負荷試験とRunbook整備、固定評価セットによる継続検証を実践。
 
+## 技術ブログ
+
+- [Kubernetesとバージョニングストレージで組む、落ちても戻せるシステム設計](https://www.altago.jp/blog/k8s-versioned-storage.html): 冗長化だけでは防げない誤デプロイ・誤削除などの論理障害や、ランサムウェア被害にどう備えるか。ステートレスなKubernetesと世代管理されたオブジェクトストレージを組み合わせ、短時間で確実に元の状態へ戻せる設計パターンと運用の落とし穴を解説します。
+
 ## 開発実績
 
 守秘義務のため個別の案件名や詳細仕様は非公開。

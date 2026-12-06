@@ -6,6 +6,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+from posts import POSTS
 from services import SERVICES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,6 +16,7 @@ NAV = [
     ("services", "事業内容"),
     ("strengths", "得意領域"),
     ("tech", "技術・体制"),
+    ("blog", "技術ブログ"),
     ("works", "開発実績"),
     ("company", "会社概要"),
     ("contact", "お問い合わせ"),
@@ -36,25 +38,28 @@ def page_url(slug):
     return f"{SITE_URL}/" if slug == "index" else f"{SITE_URL}/{slug}.html"
 
 
-def brand():
-    return """<a class="brand" href="./" aria-label="株式会社ALTAGO ホーム">
-  <img src="logo-sm.jpg" alt="" width="34" height="34">
+def brand(prefix=""):
+    home_href = prefix if prefix else "./"
+    return f"""<a class="brand" href="{home_href}" aria-label="株式会社ALTAGO ホーム">
+  <img src="{prefix}logo-sm.jpg" alt="" width="34" height="34">
   <span>ALTAGO</span>
 </a>"""
 
 
-def navigation(current="", include_privacy=False):
+def navigation(current="", include_privacy=False, prefix=""):
     links = []
     for slug, label in NAV:
         attributes = ' aria-current="page"' if current == slug else ""
         if current in SERVICE_BY_SLUG and slug == "services":
             attributes = ' aria-current="location"'
+        if current.startswith("blog/") and slug == "blog":
+            attributes = ' aria-current="location"'
         if slug == "contact":
             attributes += ' class="nav-contact"'
-        links.append(f'<a href="{slug}.html"{attributes}>{label}</a>')
+        links.append(f'<a href="{prefix}{slug}.html"{attributes}>{label}</a>')
     if include_privacy:
         attributes = ' aria-current="page"' if current == "privacy" else ""
-        links.append(f'<a href="privacy.html"{attributes}>プライバシーポリシー</a>')
+        links.append(f'<a href="{prefix}privacy.html"{attributes}>プライバシーポリシー</a>')
     return "".join(links)
 
 
@@ -170,8 +175,9 @@ def home_json_ld():
     return '  <script type="application/ld+json">\n' + json.dumps(graph, ensure_ascii=False, indent=2) + "\n  </script>\n"
 
 
-def write_page(slug, title, description, body, extra_head=""):
+def write_page(slug, title, description, body, extra_head="", og_type="website"):
     GENERATED_SLUGS.append(slug)
+    prefix = "../" * slug.count("/")
     doc_title = f"{title} | 株式会社ALTAGO" if slug != "index" else title
     canonical = page_url(slug)
     html = f"""<!doctype html>
@@ -187,7 +193,7 @@ def write_page(slug, title, description, body, extra_head=""):
   <link rel="canonical" href="{canonical}">
   <meta property="og:title" content="{escape(doc_title)}">
   <meta property="og:description" content="{escape(description)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{og_type}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:site_name" content="株式会社ALTAGO">
   <meta property="og:locale" content="ja_JP">
@@ -195,17 +201,17 @@ def write_page(slug, title, description, body, extra_head=""):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="{prefix}favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="{prefix}icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png">
+  <link rel="stylesheet" href="{prefix}styles.css">
 {extra_head}</head>
 <body>
   <a class="skip" href="#main">本文へ移動</a>
   <header class="site-header">
     <div class="shell header-inner">
-      {brand()}
-      <nav class="header-nav" aria-label="メインナビゲーション">{navigation(slug)}</nav>
+      {brand(prefix)}
+      <nav class="header-nav" aria-label="メインナビゲーション">{navigation(slug, prefix=prefix)}</nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -213,21 +219,25 @@ def write_page(slug, title, description, body, extra_head=""):
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      {brand()}
-      <nav aria-label="フッターナビゲーション">{navigation(slug, include_privacy=True)}</nav>
+      {brand(prefix)}
+      <nav aria-label="フッターナビゲーション">{navigation(slug, include_privacy=True, prefix=prefix)}</nav>
       <small>© ALTAGO INC.</small>
     </div>
   </footer>
 </body>
 </html>
 """
-    (ROOT / f"{slug}.html").write_text(html, encoding="utf-8")
+    out = ROOT / f"{slug}.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
     if DIST.exists():
-        (DIST / f"{slug}.html").write_text(html, encoding="utf-8")
+        dist_out = DIST / f"{slug}.html"
+        dist_out.parent.mkdir(parents=True, exist_ok=True)
+        dist_out.write_text(html, encoding="utf-8")
 
 
-def card(service):
-    return f"""<a class="service-card" href="{service["slug"]}.html">
+def card(service, prefix=""):
+    return f"""<a class="service-card" href="{prefix}{service["slug"]}.html">
   <p class="service-label" lang="en">{escape(service["label"])}</p>
   <h3>{escape(service["title"])}</h3>
   <p>{escape(service["summary"])}</p>
@@ -235,14 +245,21 @@ def card(service):
 </a>"""
 
 
-def service_grid(services):
-    return '<div class="service-grid">' + "\n".join(map(card, services)) + "</div>"
+def service_grid(services, prefix=""):
+    return '<div class="service-grid">' + "\n".join(card(s, prefix=prefix) for s in services) + "</div>"
 
 
-def breadcrumb(title, service=False):
-    parent = '<li><a href="services.html">事業内容</a></li>' if service else ""
+def breadcrumb(title, service=False, parent_link=None, prefix=""):
+    home_href = prefix if prefix else "./"
+    if parent_link:
+        href, label = parent_link
+        parent = f'<li><a href="{prefix}{href}">{escape(label)}</a></li>'
+    elif service:
+        parent = f'<li><a href="{prefix}services.html">事業内容</a></li>'
+    else:
+        parent = ""
     return f"""<nav class="shell breadcrumb" aria-label="パンくずリスト">
-  <ol><li><a href="./">ホーム</a></li>{parent}<li aria-current="page">{escape(title)}</li></ol>
+  <ol><li><a href="{home_href}">ホーム</a></li>{parent}<li aria-current="page">{escape(title)}</li></ol>
 </nav>"""
 
 
@@ -252,12 +269,12 @@ def intro(title, lead):
 </section>"""
 
 
-def contact_band(title="技術的なご相談"):
+def contact_band(title="技術的なご相談", prefix=""):
     return f"""<section class="shell section">
   <div class="contact-band">
     <div><h2>{escape(title)}</h2>
     <p>新規システムの設計から、古いシステムの置き換え、AIの業務導入、負荷試験や本番運用まで。課題整理の段階からエンジニアが直接対応します。</p></div>
-    <a class="button button-bright" href="contact.html">お問い合わせ</a>
+    <a class="button button-bright" href="{prefix}contact.html">お問い合わせ</a>
   </div>
 </section>"""
 
@@ -325,6 +342,15 @@ def home():
       <a class="text-link" href="works.html">実績一覧へ <span aria-hidden="true">↗</span></a>
     </div>
     {work_list()}
+  </div>
+</section>
+<section class="section shell" aria-labelledby="home-blog">
+  <div class="section-heading">
+    <h2 id="home-blog">技術ブログ</h2>
+    <a class="text-link" href="blog.html">記事一覧へ <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="blog-list">
+    {blog_card(POSTS[0])}
   </div>
 </section>
 {contact_band()}
@@ -512,6 +538,77 @@ def tech_page():
 """)
 
 
+def blog_card(post):
+    tags = "".join(f"<li>{escape(tag)}</li>" for tag in post["tags"])
+    return f"""<a class="blog-card" href="blog/{post["slug"]}.html">
+  <p class="post-meta"><span>{escape(post["date"])}</span><span>{escape(post["category"])}</span></p>
+  <h3>{escape(post["title"])}</h3>
+  <p>{escape(post["summary"])}</p>
+  <ul class="post-tags" aria-label="タグ">{tags}</ul>
+  <span class="card-arrow" aria-hidden="true">↗</span>
+</a>"""
+
+
+def blog_pages():
+    lead = "本番システムの設計や運用、障害復旧、AI・クラウド基盤など、ALTAGOのエンジニアが実務で培った知見を記事として発信しています。"
+    cards = "\n".join(blog_card(post) for post in POSTS)
+    write_page("blog", "技術ブログ", lead, intro("技術ブログ", lead) + f"""
+<section class="shell section listing" aria-labelledby="blog-list-heading">
+  <h2 id="blog-list-heading" class="sr-only">記事一覧</h2>
+  <div class="blog-list">
+    {cards}
+  </div>
+</section>
+{contact_band()}
+""")
+
+    for post in POSTS:
+        prefix = "../"
+        tags = "".join(f"<li>{escape(tag)}</li>" for tag in post["tags"])
+        blocks = []
+        for sec in post["sections"]:
+            parts = [f"<h2>{escape(sec['heading'])}</h2>"]
+            for p in sec.get("paragraphs", []):
+                parts.append(f"<p>{escape(p)}</p>")
+            if sec.get("bullets"):
+                items = "".join(f"<li>{escape(item)}</li>" for item in sec["bullets"])
+                parts.append(f"<ul>{items}</ul>")
+            for p in sec.get("paragraphs_after", []):
+                parts.append(f"<p>{escape(p)}</p>")
+            if sec.get("code"):
+                caption = f"<figcaption>{escape(sec['code_title'])}</figcaption>" if sec.get("code_title") else ""
+                parts.append(f'<figure class="code-figure">{caption}<pre><code>{escape(sec["code"])}</code></pre></figure>')
+            blocks.append('<section class="article-section">\n' + "\n".join(parts) + "\n</section>")
+
+        related = [SERVICE_BY_SLUG[s] for s in post["related_services"]]
+        write_page(f"blog/{post['slug']}", post["title"], post["summary"], f"""
+{breadcrumb(post["title"], parent_link=("blog.html", "技術ブログ"), prefix=prefix)}
+<div class="shell service-hero blog-post-hero">
+  <div class="page-intro">
+    <p class="post-meta"><span>{escape(post["date"])}</span><span>{escape(post["category"])}</span></p>
+    <h1>{escape(post["title"])}</h1>
+    <p>{escape(post["lead"])}</p>
+    <ul class="post-tags" aria-label="タグ">{tags}</ul>
+  </div>
+  {flow_panel(post["flow_title"], post["flow"], post["flow_note"])}
+</div>
+<div class="shell article-wrap">
+  <article class="article-body">
+    {"".join(blocks)}
+    <p class="blog-back"><a class="text-link" href="../blog.html">← 技術ブログ一覧へ戻る</a></p>
+  </article>
+</div>
+<section class="shell section related">
+  <div class="section-heading">
+    <h2>関連サービス</h2>
+    <a class="text-link" href="../services.html">事業一覧へ <span aria-hidden="true">↗</span></a>
+  </div>
+  {service_grid(related, prefix=prefix)}
+</section>
+{contact_band(prefix=prefix)}
+""", og_type="article")
+
+
 def privacy_page():
     title = "プライバシーポリシー"
     lead = "株式会社ALTAGO（以下「当社」）は、お問い合わせや業務のご相談を通じてお預かりする個人情報を適切に取り扱い、保護します。"
@@ -617,6 +714,10 @@ def write_metadata_and_sync_dist():
         for s in SERVICES
     )
     work_lines = "\n".join(f"- {w}" for w in WORKS)
+    post_lines = "\n".join(
+        f"- [{p['title']}]({page_url('blog/' + p['slug'])}): {p['summary']}"
+        for p in POSTS
+    )
     llms = f"""# 株式会社ALTAGO（アルタゴ / ALTAGO INC.）
 
 > ソフトウェア受託開発、コンテキスト設計を軸にしたAI導入支援、Pub/Sub・Cloud Run・BigQueryを用いた低コストな大規模GCP運用、エッジAI連携のカメラVMS、バースト負荷に耐える大規模負荷分散システム、アジャイル開発・設計レビュー・負荷試験を手がけるエンジニアリング会社。
@@ -642,6 +743,10 @@ def write_metadata_and_sync_dist():
 
 - [得意領域]({page_url("strengths")}): 秒間数万リクエスト以上へ跳ね上がるバースト負荷や継続的な高負荷に対し、CDNエッジ・非同期キュー・先行書き込みログ・冪等な加算集計・参照API分離を設計し、負荷試験と本番当日の運用まで一貫して担う。
 - [技術・開発体制]({page_url("tech")}): Rust / Scala / Python / TypeScript、Google Cloud（Pub/Sub / Cloud Run / BigQuery）、Fastly、Terraform、MediaMTX・DeepStream・AXIS ACAP・INT8量子化、LLM-Wiki・ナレッジグラフ・MCP、VPN・mTLS・PKI/CRL・JWKS運用。シャドウ比較によるパリティ検証、実測負荷試験とRunbook整備、固定評価セットによる継続検証を実践。
+
+## 技術ブログ
+
+{post_lines}
 
 ## 開発実績
 
@@ -670,6 +775,7 @@ if __name__ == "__main__":
     overview_pages()
     strengths_page()
     tech_page()
+    blog_pages()
     privacy_page()
     for service in SERVICES:
         service_page(service)
