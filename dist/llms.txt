@@ -1,6 +1,6 @@
 # 株式会社ALTAGO（アルタゴ / ALTAGO INC.）
 
-> ソフトウェア受託開発、コンテキスト設計を軸にしたAI導入支援、Pub/Sub・Cloud Run・BigQueryを用いた低コストな大規模GCP運用、エッジAI連携のカメラVMS、バースト負荷に耐える大規模負荷分散システム、設計レビュー・負荷試験・SESを手がけるエンジニアリング会社。
+> ソフトウェア受託開発、コンテキスト設計を軸にしたAI導入支援、Pub/Sub・Cloud Run・BigQueryを用いた低コストな大規模GCP運用、エッジAI連携のカメラVMS、バースト負荷に耐える大規模負荷分散システム、アジャイル開発・設計レビュー・負荷試験を手がけるエンジニアリング会社。
 
 - Webサイト: https://www.altago.jp/
 - 問い合わせ: info@altago.jp
@@ -22,7 +22,7 @@
 - [GCP運用](https://www.altago.jp/gcp.html): Pub/Sub・Cloud Run・BigQueryで大規模システムを低コストに構築・運用。テレビの視聴者参加型番組などの知見も還元。
 - [カメラVMS](https://www.altago.jp/vms.html): 多拠点・多台数カメラの映像管理や冗長録画から、SoC対応カメラ・小型サーバーでの軽量AI推論まで一貫設計。
 - [大規模負荷分散システム](https://www.altago.jp/distributed.html): 数十秒でアクセスが急増する状況や高い負荷が続くシステムに備えた設計、実測ベースの負荷試験、本番運用。
-- [設計レビュー・負荷試験・SES](https://www.altago.jp/support.html): 既存システムの設計レビュー、限界と復旧手順を確かめる負荷試験、開発チームへ直接入るSES（準委任）支援。
+- [アジャイル開発・設計レビュー・負荷試験](https://www.altago.jp/support.html): アジャイル開発として御社のチームと共に開発。既存システムの設計レビューや限界を確かめる負荷試験にも対応。
 
 ## 得意領域・技術体制
 

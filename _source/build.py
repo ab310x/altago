@@ -78,7 +78,7 @@ def home_json_ld():
                 "email": EMAIL,
                 "description": (
                     "ソフトウェア受託開発、コンテキスト設計を軸にしたAI導入支援、低コストな大規模GCP運用、"
-                    "エッジAI連携のカメラVMS、バースト負荷に耐える大規模負荷分散システム、設計レビュー・負荷試験・SESを手がけるエンジニアリング会社。"
+                    "エッジAI連携のカメラVMS、バースト負荷に耐える大規模負荷分散システム、アジャイル開発・設計レビュー・負荷試験を手がけるエンジニアリング会社。"
                 ),
                 "contactPoint": {
                     "@type": "ContactPoint",
@@ -103,7 +103,7 @@ def home_json_ld():
                     "バーストトラフィック",
                     "設計レビュー",
                     "負荷試験",
-                    "SES",
+                    "アジャイル開発",
                     "Rust",
                     "Fastly",
                 ],
@@ -290,7 +290,7 @@ def flow_panel(title, steps, note):
 
 def home():
     title = "株式会社ALTAGO｜設計・実装から本番運用まで"
-    lead = "受託開発、AI導入支援、GCP運用、カメラVMS、大規模負荷分散、設計レビュー・負荷試験・SES。株式会社ALTAGOはCDN・大規模配信基盤の知見をもとに、設計・実装から本番運用まで一貫して担うエンジニアリング会社です。"
+    lead = "受託開発、AI導入支援、GCP運用、カメラVMS、大規模負荷分散、アジャイル開発・設計レビュー・負荷試験。株式会社ALTAGOはCDN・大規模配信基盤の知見をもとに、設計・実装から本番運用まで一貫して担うエンジニアリング会社です。"
     write_page("index", title, lead, f"""
 <section class="hero">
   <div class="hero-copy">
@@ -337,7 +337,7 @@ def service_page(service):
     heading = {
         "development": "ソフトウェア<wbr>受託開発",
         "distributed": "大規模負荷分散<br>システム",
-        "support": "設計レビュー・<br>負荷試験・SES",
+        "support": "アジャイル開発・<br>設計レビュー・負荷試験",
     }.get(service["slug"], escape(title))
     scenarios = "".join(f"<li>{escape(scenario)}</li>" for scenario in service["scenarios"])
     approach = "".join(f"<div><h3>{escape(h)}</h3><p>{escape(detail)}</p></div>"
@@ -422,7 +422,7 @@ def strengths_page():
     <div><h3>サーバーを増やすだけではアクセス集中に対応できないのですか？</h3><p>数十秒でピークに達するアクセス集中ではサーバーの自動増設が間に合わず、データベースの負荷集中や接続数上限で止まってしまいます。受付・保存・集計・参照の分離と、やり直せる集計設計を最初から組み込む必要があります。</p></div>
     <div><h3>設計レビューや負荷試験だけでも依頼できますか？</h3><p>はい。既存システムの設計レビューや、想定ピークを超える負荷試験のみのご依頼にも対応します。性能の限界や壊れ方、復旧手順まで実測してご報告します。</p></div>
     <div><h3>本番当日の運用も依頼できますか？</h3><p>はい。設計・実装を担当した本人が本番運用に入り、監視や原因の切り分けから受付の開始、締切、集計結果の確定まで進行に合わせて対応します。</p></div>
-    <div><h3>既存の開発チームに参画してもらえますか？</h3><p>はい。受託開発に加え、SES（準委任）としてお客様の開発チームに参画し、バックエンド、インフラ、AI領域の設計・実装・運用を直接支援します。</p></div>
+    <div><h3>既存の開発チームと一緒に開発してもらえますか？</h3><p>はい。受託開発に加え、アジャイル開発として御社のチームと共に開発を進め、バックエンド、インフラ、AI領域の設計・実装・運用を直接支援します。</p></div>
   </div>
 </section>
 {contact_band()}
@@ -438,7 +438,7 @@ def tech_page():
         ("実装・試験", "実装と並行して新旧比較・負荷試験・精度評価を実施"),
         ("運用・更新", "手順書の整備と当日運用、AIや負荷の変化に合わせ更新"),
     ]
-    note = "ご状況やフェーズに応じ、受託開発・SES（準委任）・スポットの設計レビューや負荷試験から最適な関わり方を選びます。"
+    note = "ご状況やフェーズに応じ、受託開発、アジャイル開発として御社チームと共に進める共同開発、スポットの設計レビューや負荷試験から最適な関わり方を選びます。"
     stacks = [
         (
             "バックエンド・フロントエンド",
@@ -475,7 +475,7 @@ def tech_page():
   <div class="page-intro">
     <h1>{title}</h1>
     <p>{lead}</p>
-    <a class="button button-dark" href="support.html">設計レビュー・負荷試験・SESを見る</a>
+    <a class="button button-dark" href="support.html">アジャイル開発・設計レビューを見る</a>
   </div>
   {flow_panel("開発・支援の進め方", steps, note)}
 </div>
@@ -493,7 +493,7 @@ def tech_page():
     <h2>ご契約・関わり方</h2>
     <div>
       <div><h3>受託開発（請負）</h3><p>要件整理から設計・実装・負荷試験・移行・保守まで一貫して担当します。</p></div>
-      <div><h3>SES・チーム参画（準委任）</h3><p>お客様の開発チームに直接入り、バックエンド・インフラ・AIの設計と実装を推進します。</p></div>
+      <div><h3>アジャイル開発（チーム共同開発）</h3><p>アジャイル開発として御社のチームと共に開発を進め、バックエンド・インフラ・AIの設計と実装を推進します。</p></div>
       <div><h3>設計レビュー・負荷試験（スポット）</h3><p>既存システムのボトルネック調査、負荷試験、移行計画や構成のセカンドオピニオンに対応します。</p></div>
       <div><h3>本番運用・継続改善</h3><p>イベント当日の進行連動運用、GCP・VMSの監視と費用最適化、AI基盤の継続更新を担います。</p></div>
     </div>
@@ -532,7 +532,7 @@ def privacy_page():
 
 
 def overview_pages():
-    lead = "ソフトウェア受託開発、AI導入支援、GCP運用、カメラVMS、大規模負荷分散、設計レビュー・負荷試験・SESの6領域を中心に、設計・実装から本番運用まで一貫して担います。"
+    lead = "ソフトウェア受託開発、AI導入支援、GCP運用、カメラVMS、大規模負荷分散、アジャイル開発・設計レビュー・負荷試験の6領域を中心に、設計・実装から本番運用まで一貫して担います。"
     write_page("services", "事業内容", lead, intro("事業内容", lead) + f"""
 <section class="shell section listing" aria-labelledby="service-list">
   <h2 id="service-list" class="sr-only">サービス一覧</h2>
@@ -561,7 +561,7 @@ def overview_pages():
       <div><dt>会社名</dt><dd>株式会社ALTAGO（アルタゴ）</dd></div>
       <div><dt>代表取締役</dt><dd>阿部 哲士<br>中川 奏子</dd></div>
       <div><dt>資本金</dt><dd>500万円</dd></div>
-      <div><dt>事業内容</dt><dd>ソフトウェア受託開発、AI導入支援、GCP運用、カメラVMS、大規模負荷分散システム、SES、スマートフォンアプリ開発</dd></div>
+      <div><dt>事業内容</dt><dd>ソフトウェア受託開発、AI導入支援、GCP運用、カメラVMS、大規模負荷分散システム、アジャイル開発支援、スマートフォンアプリ開発</dd></div>
     </dl>
     <section class="company-bio">
       <h2>代表略歴</h2>
@@ -576,7 +576,7 @@ def overview_pages():
 </section>
 {contact_band()}
 """)
-    lead = "新規開発の設計から、既存システムの置き換えや原因調査、AIの業務組み込み、負荷試験・設計レビュー、SESでのチーム参画まで。検討段階からエンジニアが直接ご相談を承ります。"
+    lead = "新規開発の設計から、既存システムの置き換えや原因調査、AIの業務組み込み、負荷試験・設計レビュー、アジャイル開発として御社チームと共に進める共同開発まで。検討段階からエンジニアが直接ご相談を承ります。"
     write_page("contact", "お問い合わせ", lead, intro("お問い合わせ", lead) + f"""
 <section class="shell detail-grid contact-grid">
   <div class="mission">
@@ -591,7 +591,7 @@ def overview_pages():
     <ul>
       <li>解決したい技術課題や、開発・刷新・AI化を検討しているシステムや業務の概要</li>
       <li>想定する規模感（トラフィック量、データ量、カメラ台数・拠点数、連携先の既存環境など）</li>
-      <li>ご希望の関わり方（受託開発、設計レビュー・負荷試験、AI導入・運用支援、SESでの参画）と時期</li>
+      <li>ご希望の関わり方（受託開発、アジャイル開発による共同開発、設計レビュー・負荷試験、AI導入・運用支援）と時期</li>
     </ul>
   </div>
 </section>
@@ -619,7 +619,7 @@ def write_metadata_and_sync_dist():
     work_lines = "\n".join(f"- {w}" for w in WORKS)
     llms = f"""# 株式会社ALTAGO（アルタゴ / ALTAGO INC.）
 
-> ソフトウェア受託開発、コンテキスト設計を軸にしたAI導入支援、Pub/Sub・Cloud Run・BigQueryを用いた低コストな大規模GCP運用、エッジAI連携のカメラVMS、バースト負荷に耐える大規模負荷分散システム、設計レビュー・負荷試験・SESを手がけるエンジニアリング会社。
+> ソフトウェア受託開発、コンテキスト設計を軸にしたAI導入支援、Pub/Sub・Cloud Run・BigQueryを用いた低コストな大規模GCP運用、エッジAI連携のカメラVMS、バースト負荷に耐える大規模負荷分散システム、アジャイル開発・設計レビュー・負荷試験を手がけるエンジニアリング会社。
 
 - Webサイト: {SITE_URL}/
 - 問い合わせ: {EMAIL}
