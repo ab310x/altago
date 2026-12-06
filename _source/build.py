@@ -350,7 +350,7 @@ def home():
     <a class="text-link" href="blog.html">記事一覧へ <span aria-hidden="true">↗</span></a>
   </div>
   <div class="blog-list">
-    {blog_card(POSTS[0])}
+    {"".join(blog_card(post) for post in POSTS[:3])}
   </div>
 </section>
 {contact_band()}
