@@ -286,7 +286,7 @@ h1, h2, h3 { line-break: strict; overflow-wrap: anywhere; }
   background: var(--pine);
   color: white;
 }
-.mission p { margin-top: 17px; font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 700; }
+.mission p:not(.privacy-note) { margin-top: 17px; font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 700; }
 .company-table { margin-top: 12px; }
 .company-table div { display: grid; grid-template-columns: 6.5em 1fr; gap: 16px; padding-block: 13px; border-bottom: 1px solid var(--line); }
 .company-table dt { font-weight: 700; }
@@ -327,8 +327,27 @@ h1, h2, h3 { line-break: strict; overflow-wrap: anywhere; }
 .code-figure figcaption { padding: 10px 16px; border-bottom: 1px solid #224c3d; font-size: .78rem; font-weight: 700; color: var(--lime); }
 .code-figure pre { margin: 0; padding: 16px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; line-height: 1.65; }
 .blog-back { margin-top: 34px; }
-.contact-grid { margin-bottom: clamp(44px, 8vw, 100px); }
-.email-link { display: block; margin: 16px 0; font-size: clamp(1.25rem, 2.7vw, 1.9rem); overflow-wrap: anywhere; text-underline-offset: 5px; }
+body:has(.contact-grid) { min-height: 100svh; display: flex; flex-direction: column; }
+body:has(.contact-grid) main { flex: 1; }
+body:has(.contact-grid) .breadcrumb { padding-top: 14px; }
+.page-intro:has(+ .contact-grid) { padding-block: clamp(16px, 2.2vw, 24px) 18px; }
+.page-intro:has(+ .contact-grid) h1 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); line-height: 1.22; }
+.page-intro:has(+ .contact-grid) p { max-width: 58em; margin-top: 10px; font-size: .92rem; line-height: 1.65; }
+.contact-grid {
+  gap: clamp(20px, 3.5vw, 40px);
+  align-items: stretch;
+  padding-top: 22px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.contact-grid h2 { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
+.contact-grid .mission, .contact-grid .scenarios { padding: clamp(20px, 2.5vw, 28px); }
+.contact-grid .mission { display: flex; flex-direction: column; }
+.contact-grid .mission .button { align-self: flex-start; min-height: 44px; padding: 10px 18px; }
+.contact-grid .privacy-note { margin-top: auto; padding-top: 16px; line-height: 1.6; }
+.contact-grid .scenarios p { margin-top: 8px; font-size: .9rem; line-height: 1.6; }
+.contact-grid .scenarios ul { margin-top: 10px; font-size: .9rem; line-height: 1.6; }
+.contact-grid .scenarios li + li { margin-top: 6px; }
+.email-link { display: block; margin: 10px 0 14px; font-size: clamp(1.2rem, 2.1vw, 1.6rem); line-height: 1.4; overflow-wrap: anywhere; text-underline-offset: 5px; }
 
 @media (max-width: 900px) {
   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
