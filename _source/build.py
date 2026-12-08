@@ -56,7 +56,10 @@ def navigation(current="", include_privacy=False, prefix=""):
             attributes = ' aria-current="location"'
         if slug == "contact":
             attributes += ' class="nav-contact"'
-        links.append(f'<a href="{prefix}{slug}.html"{attributes}>{label}</a>')
+        link = f'<a href="{prefix}{slug}.html"{attributes}>{label}</a>'
+        if slug == "strengths":
+            link = f"<!-- {link} -->"
+        links.append(link)
     if include_privacy:
         attributes = ' aria-current="page"' if current == "privacy" else ""
         links.append(f'<a href="{prefix}privacy.html"{attributes}>プライバシーポリシー</a>')
@@ -332,7 +335,7 @@ def home():
       <h2 id="home-strengths">得意領域</h2>
       <p>落ちない前提で、つくらない。数十秒でアクセスが集中する場面や止まれない本番環境に向けて、受付・保存・集計・配信を分けて設計し、負荷試験と復旧手順まで整えます。</p>
     </div>
-    <a class="text-link" href="strengths.html">得意領域と設計方針を見る <span aria-hidden="true">↗</span></a>
+    <!-- <a class="text-link" href="strengths.html">得意領域と設計方針を見る <span aria-hidden="true">↗</span></a> -->
   </section>
 </section>
 <section class="work-section" aria-labelledby="home-works">
@@ -677,7 +680,7 @@ def overview_pages():
     write_page("contact", "お問い合わせ", lead, intro("お問い合わせ", lead) + f"""
 <section class="shell detail-grid contact-grid">
   <div class="mission">
-    <h2>メールでのお問い合わせ</h2>
+    <h2>お問い合わせ</h2>
     <a class="email-link" href="mailto:{EMAIL}">{EMAIL}</a>
     <a class="button button-bright" href="mailto:{EMAIL}?subject=ALTAGO%E3%81%B8%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールアプリを開く <span aria-hidden="true">↗</span></a>
     <p class="privacy-note">お送りいただいた情報は、<a href="privacy.html">プライバシーポリシー</a>に基づき適切に管理します。</p>
