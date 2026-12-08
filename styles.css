@@ -287,10 +287,11 @@ h1, h2, h3 { line-break: strict; overflow-wrap: anywhere; }
   color: white;
 }
 .mission p:not(.privacy-note) { margin-top: 17px; font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 700; }
-.company-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+.company-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 4vw, 48px); }
 .company-table { margin-top: 12px; }
-.company-table div { display: grid; grid-template-columns: 5.5em 1fr; gap: 16px; padding-block: 13px; border-bottom: 1px solid var(--line); }
+.company-table div { display: grid; grid-template-columns: 6.5em 1fr; gap: 16px; padding-block: 13px; border-bottom: 1px solid var(--line); }
 .company-table dt { font-weight: 700; }
+.company-bio { max-width: 78ch; }
 .company-bio h3 { margin-top: 14px; }
 .company-bio p + h3 { margin-top: 22px; }
 .company-bio p + p { margin-top: 10px; }
