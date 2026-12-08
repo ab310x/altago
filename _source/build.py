@@ -266,9 +266,9 @@ def breadcrumb(title, service=False, parent_link=None, prefix=""):
 </nav>"""
 
 
-def intro(title, lead):
+def intro(title, lead, lead_html=None):
     return breadcrumb(title) + f"""<section class="shell page-intro">
-  <h1>{escape(title)}</h1><p>{escape(lead)}</p>
+  <h1>{escape(title)}</h1><p>{lead_html if lead_html is not None else escape(lead)}</p>
 </section>"""
 
 
@@ -641,7 +641,8 @@ def overview_pages():
 {contact_band()}
 """)
     lead = "守秘義務のため個別の案件名や詳細仕様は非公開としています。バックエンド開発、新聞・放送向け基盤、大規模負荷分散を中心に、設計・実装から本番運用まで手がけています。"
-    write_page("works", "開発実績", lead, intro("開発実績", lead) + f"""
+    lead_html = "守秘義務のため個別の案件名や詳細仕様は非公開としています。<br>バックエンド開発、新聞・放送向け基盤、大規模負荷分散を中心に、<br>設計・実装から本番運用まで手がけています。"
+    write_page("works", "開発実績", lead, intro("開発実績", lead, lead_html=lead_html) + f"""
 <section class="shell section listing" aria-labelledby="work-list">
   <h2 id="work-list" class="sr-only">事例一覧</h2>
   {work_list()}
@@ -659,6 +660,7 @@ def overview_pages():
     <h2>会社情報</h2>
     <dl class="company-table">
       <div><dt>会社名</dt><dd>株式会社ALTAGO（アルタゴ）</dd></div>
+      <div><dt>所在地</dt><dd>東京都新宿区二十騎町2-23 ランピオンイゴー306</dd></div>
       <div><dt>代表取締役</dt><dd>阿部 哲士<br>中川 奏子</dd></div>
       <div><dt>資本金</dt><dd>500万円</dd></div>
       <div><dt>事業内容</dt><dd>ソフトウェア受託開発、AI導入支援、GCP運用、カメラVMS、大規模負荷分散システム、アジャイル開発支援、スマートフォンアプリ開発</dd></div>
@@ -731,6 +733,7 @@ def write_metadata_and_sync_dist():
 ## 会社概要
 
 - 会社名: 株式会社ALTAGO（アルタゴ）
+- 所在地: 東京都新宿区二十騎町2-23 ランピオンイゴー306
 - 代表取締役: 阿部 哲士、中川 奏子
 - 資本金: 500万円
 - ミッション: 技術と人の可能性をつなぎ、より良い選択肢を社会に増やす。
